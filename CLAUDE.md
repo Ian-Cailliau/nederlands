@@ -3,7 +3,7 @@
 A Dutch (Flemish, NT2 level A2) study app for one learner, built for her written exam with the book *Zo gezegd 1.2*.
 Live at **https://ian-cailliau.github.io/nederlands/** (GitHub Pages from `main`, folder `/`). It is the sibling of the Polish app (`Ian-Cailliau/Polish`): same layout, rounds, levels, scoring, result sheet, cheat sheet, sync and feedback button.
 
-- **Exam:** schriftelijk examen 1.2 on **Thursday 29 October 2026**, chapters **1, 3, 4, 5**, no perfectum. Tasks SD1 (describe 2 people), SD3 (5 rules with moet / mag / geen / niet), SD4 (e-mail about your home with Er-sentences and comparatives), SD5 (describe a room in exactly 6 sentences). The date and scope live in `content/exam.json`.
+- **Exams (both books, set in `content/exam.json`):** CVO Miras exam **early January 2027** (speaking, listening, reading and writing) and the government exam on **21 January 2027** (reading and writing). Goal: everything learned by **5 January** (`date`, the daily goal counts down to it). Perfectum is in scope. The first exam (29 October 2026, H1/3/4/5, SD1/3/4/5) is kept under `previous`.
 - **When in doubt, Flemish over Netherlands Dutch** (de gsm, de zetel, het toestel, Proficiat, Allez). Screens use Dutch labels; explanations are in English.
 
 ## Two books
@@ -13,7 +13,7 @@ Live at **https://ian-cailliau.github.io/nederlands/** (GitHub Pages from `main`
 Follow **`docs/ADD-CONTENT.md`** step by step. Content is plain JSON in `content/`; adding words, sentences, rules, reading texts or exam changes never needs code. If something would need code (a new kind of exercise), say so and ask before building it.
 
 ## Layout
-- `content/ch1.json … ch5.json` – words (and *Dit kan ik!* sentences, reading texts) per chapter · `content/rules.json` – grammar rules + extra lexicon the checker knows · `content/exam.json` – exam date, scope, drills, model texts, people / rooms / places the drills draw.
+- `content/ch*.json` – per chapter: `words`, `sentences` (*Dit kan ik!*), `reading` (texts + multiple-choice questions), `listening` (conversations the phone reads + questions, SL chapters), `speaking` (situations + accepted answers, SL chapters) · `content/rules.json` – grammar rules + extra lexicon the checker knows · `content/exam.json` – exam dates, scope, writing tasks (`drills`: SD1/3/4/5 with pictures; SD2, SD6, SD7, SD8, SL1, SL6 with a prompt, a `spec` and a `model`), model texts, people / rooms / places the drills draw.
 - `src/app.html` – the whole app (vanilla JS, one file). Content is inlined at build time (`const CONTENT=/*CONTENT*/null;`).
 - `src/build.py` – builds the Pages version into the repo root (`index.html`, `manifest.webmanifest`, `sw.js`, icons) and adds gist sync + the feedback button. `src/icon.svg` / `src/icon.png` – the app icon (de / het).
 - `src/check_content.py` – schema check of `content/`.

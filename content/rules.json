@@ -110,7 +110,20 @@
    {"nl": "het plafond", "en": "ceiling", "pl": "plafonds"}, {"nl": "de hoek", "en": "corner", "pl": "hoeken"},
    {"nl": "de klok", "en": "clock", "pl": "klokken"}, {"nl": "de tijd", "en": "time"}, {"nl": "de dinsdag", "en": "Tuesday"}, {"nl": "de kleren", "en": "clothes"},
    {"nl": "het werk", "en": "work"},
-   {"nl": "de vuilnisbak", "en": "bin", "pl": "vuilnisbakken"}, {"nl": "het lawaai", "en": "noise"}
+   {"nl": "de vuilnisbak", "en": "bin", "pl": "vuilnisbakken"}, {"nl": "het lawaai", "en": "noise"},
+   {"nl": "het weekend", "en": "weekend", "pl": "weekends"}, {"nl": "de mode", "en": "fashion"}, {"nl": "de kaas", "en": "cheese", "pl": "kazen"}, {"nl": "het geld", "en": "money"},
+   {"nl": "de krop", "en": "head (of lettuce)", "pl": "kroppen"}, {"nl": "het bericht", "en": "message", "pl": "berichten"}, {"nl": "de winter", "en": "winter", "pl": "winters"},
+   {"nl": "de zomer", "en": "summer", "pl": "zomers"}, {"nl": "de lente", "en": "spring"}, {"nl": "de herfst", "en": "autumn"},
+   {"nl": "de school", "en": "school", "pl": "scholen"}, {"nl": "het secretariaat", "en": "office (of a school)", "pl": "secretariaten"}, {"nl": "de test", "en": "test", "pl": "tests"},
+   {"nl": "de zee", "en": "sea", "pl": "zeeën"}, {"nl": "het museum", "en": "museum", "pl": "musea"}, {"nl": "het station", "en": "station", "pl": "stations"},
+   {"nl": "de koorts", "en": "fever"}, {"nl": "de tandarts", "en": "dentist", "pl": "tandartsen"}, {"nl": "de dokter", "en": "doctor", "pl": "dokters"},
+   {"nl": "de matras", "en": "mattress", "pl": "matrassen"}, {"nl": "de telefoon", "en": "phone", "pl": "telefoons"}, {"nl": "de vriend", "en": "friend", "pl": "vrienden"},
+   {"nl": "de vriendin", "en": "friend (f), girlfriend", "pl": "vriendinnen"}, {"nl": "de tomaat", "en": "tomato", "pl": "tomaten"}, {"nl": "de kilo", "en": "kilo"},
+   {"nl": "het restaurant", "en": "restaurant", "pl": "restaurants"}, {"nl": "het hotel", "en": "hotel", "pl": "hotels"}, {"nl": "de melk", "en": "milk"},
+   {"nl": "het brood", "en": "bread", "pl": "broden"}, {"nl": "de mama", "en": "mum", "pl": "mama's"}, {"nl": "de papa", "en": "dad", "pl": "papa's"}, {"nl": "de oma", "en": "grandma", "pl": "oma's"}, {"nl": "de opa", "en": "grandpa", "pl": "opa's"},
+   {"nl": "de appel", "en": "apple", "pl": "appels"}, {"nl": "de laptop", "en": "laptop", "pl": "laptops"}, {"nl": "het formulier", "en": "form", "pl": "formulieren"},
+   {"nl": "de identiteitskaart", "en": "ID card", "pl": "identiteitskaarten"}, {"nl": "de leerkracht", "en": "teacher", "pl": "leerkrachten"}, {"nl": "de cursist", "en": "student (adult class)", "pl": "cursisten"},
+   {"nl": "het feest", "en": "party", "pl": "feesten"}, {"nl": "de taal", "en": "language", "pl": "talen"}, {"nl": "de vertraging", "en": "delay", "pl": "vertragingen"}
   ],
   "verbs": [
    {"inf": "zijn", "en": "to be"}, {"inf": "hebben", "en": "to have"}, {"inf": "komen", "en": "to come"},
@@ -127,15 +140,22 @@
    {"inf": "kijken", "en": "to look"}, {"inf": "maken", "en": "to make"}, {"inf": "gooien", "en": "to throw"}, {"inf": "bellen", "en": "to call"}, {"inf": "wachten", "en": "to wait"}, {"inf": "rijden", "en": "to drive, ride"},
    {"inf": "werken", "en": "to work"}, {"inf": "kopen", "en": "to buy"},
    {"inf": "zoeken", "en": "to look for"}, {"inf": "achterlaten", "en": "to leave behind", "sep": "laat … achter"},
-   {"inf": "binnenkomen", "en": "to come in", "sep": "kom … binnen"}, {"inf": "aandoen", "en": "to put on (clothes)", "sep": "doe … aan"}
+   {"inf": "binnenkomen", "en": "to come in", "sep": "kom … binnen"}, {"inf": "aandoen", "en": "to put on (clothes)", "sep": "doe … aan"},
+   {"inf": "koken", "en": "to cook"}, {"inf": "dansen", "en": "to dance"}, {"inf": "weten", "en": "to know", "irr": ["weet", "weet", "weet", "weten", "weet"]},
+   {"inf": "beginnen", "en": "to begin"}, {"inf": "helpen", "en": "to help"}, {"inf": "voetballen", "en": "to play football"},
+   {"inf": "slapen", "en": "to sleep"}, {"inf": "trouwen", "en": "to marry"}, {"inf": "verliezen", "en": "to lose"},
+   {"inf": "lunchen", "en": "to have lunch"}, {"inf": "dekken", "en": "to set (the table)"}
   ],
   "adjectives": [
    {"nl": "lief", "en": "sweet, kind", "eForm": "lieve"}, {"nl": "lelijk", "en": "ugly"}, {"nl": "lekker", "en": "tasty"}, {"nl": "warm", "en": "warm"}, {"nl": "koud", "en": "cold"},
    {"nl": "zacht", "en": "soft"}, {"nl": "dun", "en": "thin"},
    {"nl": "hard", "en": "hard"}, {"nl": "elegant", "en": "elegant"}, {"nl": "zilveren", "en": "silver", "cat": "material", "noE": true},
    {"nl": "gouden", "en": "golden", "cat": "material", "noE": true}, {"nl": "gestippeld", "en": "dotted", "cat": "pattern"},
-   {"nl": "lederen", "en": "leather", "cat": "material", "noE": true}, {"nl": "goed", "en": "good"}, {"nl": "graag", "en": "gladly (liever = rather)"}, {"nl": "ver", "en": "far"}
+   {"nl": "lederen", "en": "leather", "cat": "material", "noE": true}, {"nl": "goed", "en": "good"}, {"nl": "graag", "en": "gladly (liever = rather)"}, {"nl": "ver", "en": "far"},
+   {"nl": "ziek", "en": "ill, sick"}, {"nl": "medisch", "en": "medical"}, {"nl": "volgend", "en": "next", "eForm": "volgende"},
+   {"nl": "jammer", "en": "a pity", "attr": false}, {"nl": "spijtig", "en": "a pity, sorry"}, {"nl": "getrouwd", "en": "married"},
+   {"nl": "moe", "en": "tired", "attr": false}, {"nl": "blij", "en": "glad, happy"}
   ],
-  "words": "de het een er en maar want omdat of dat als dan ook niet geen wel hier daar heel erg zeer te nog al nu altijd nooit soms vandaag morgen eerst samen luid stil binnen buiten thuis mee in op aan achter bij van uit naar over tijdens door om tot zonder met voor onder naast boven tegen tussen ik jij je hij zij ze het we wij jullie u hun haar zijn mijn jouw uw ons onze die deze dit wat wie waar hoe welk welke waarom zo'n elk elke alle veel weinig meer minder beter liever groter duurder verder persoon twee drie vier vijf zes zeven acht negen tien elf twaalf twintig honderd eerste tweede derde laatste één ja nee dag goed graag echt zelf iets niets alles iemand niemand sommige andere ander m² euro per maand jaar week uur minuten"
+  "words": "de het een er en maar want omdat of dat als dan ook niet geen wel hier daar heel erg zeer te nog al nu altijd nooit soms vandaag morgen eerst samen luid stil binnen buiten thuis mee in op aan achter bij van uit naar over tijdens door om tot zonder met voor onder naast boven tegen tussen ik jij je hij zij ze het we wij jullie u hun haar zijn mijn jouw uw ons onze die deze dit wat wie waar hoe welk welke waarom zo'n elk elke alle veel weinig meer minder beter liever groter duurder verder persoon twee drie vier vijf zes zeven acht negen tien elf twaalf twintig honderd eerste tweede derde laatste één ja nee dag goed graag echt zelf iets niets alles iemand niemand sommige andere ander m² euro per maand jaar week uur minuten later mij pardon ter dank meteen even hen zaterdag zondag alstublieft oké hallo goeiedag goeiemorgen goeiemiddag goeienavond goedendag bedankt sorry natuurlijk misschien zeker straks vroeg laat keer graden beetje meestal"
  }
 }

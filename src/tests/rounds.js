@@ -25,6 +25,16 @@ for(let r=0;r<14;r++){
    const t=st.t;if(wrote.has(st.id)&&!(t&&t.dr))v('2 warm-up for written term',`${st.id} ${JSON.stringify(t)}`);
    const right=rnd()<0.8;await p.evaluate(ok=>{const q=sess.queue[sess.i].q;const good=q.valid||[q.mcAnswer||q.answer];const j=q.options.findIndex(o=>ok?good.includes(o):!good.includes(o));document.querySelectorAll('.opt')[Math.max(0,j)].click()},right);
    await p.click('#nx');continue}
+  if(st.kind==='choice'){ // multiple choice that counts (reading, conversations)
+   const right=rnd()<0.8;const id=st.id,counts=await p.evaluate(()=>{const c=sess.queue[sess.i];return !c.retry&&!c.practice&&!(sess.done&&sess.done.has(c.it.id))});
+   await p.evaluate(ok=>{const q=sess.queue[sess.i].q;const j=q.options.findIndex(o=>ok?o===q.answer:o!==q.answer);document.querySelectorAll('.opt')[Math.max(0,j)].click()},right);
+   if(counts){if(counted.has(id))v('4 counted twice',id);counted.add(id);wrote.add(id)}
+   await p.click('#nx');continue}
+  if(st.kind==='speak'){ // speaking: show the model, then check yourself
+   const counts=await p.evaluate(()=>{const c=sess.queue[sess.i];return !c.retry&&!c.practice&&!(sess.done&&sess.done.has(c.it.id))});
+   await p.click('#show');await p.click(rnd()<0.8?'#sok':'#sno');
+   if(counts){if(counted.has(st.id))v('4 counted twice',st.id);counted.add(st.id);wrote.add(st.id)}
+   await p.click('#nx');continue}
   if(st.kind==='reveal'){v('3 easy direction counted',st.id+' '+st.eyebrow);await p.click('#rv');await p.click('#kn');continue}
   if(/which number|What does it mean/i.test(st.eyebrow))v('3 easy direction counted',st.id+' '+st.eyebrow);
   if(st.slot==='rev'&&!st.practice&&st.t&&(st.t.due??0)>st.round&&!st.retry)v('6 review not due',`${st.id} due ${st.t.due} round ${st.round}`);

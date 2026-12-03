@@ -3,6 +3,9 @@
  "title": "Wat moet ik doen?",
  "en": "What do I have to do?",
  "sentences": [],
+ "reading": [
+  {"id": "h3-r-afval-ophalen", "nl": "Nieuws van de stad: afval ophalen", "en": "News from the town: rubbish collection", "text": "Beste inwoner,\n\nVanaf 1 januari verandert de ophaling van het afval.\nRestafval: elke maandag, in de grijze vuilniszak.\nPmd (plastic flessen, metalen verpakkingen en drankkartons): om de twee weken op woensdag, in de blauwe zak.\nOud papier en karton: de eerste vrijdag van de maand. Leg het papier in een doos.\nZet je afval de avond voor de ophaling buiten, na 20 uur. Glas halen we niet op: breng het naar de glasbak. Oude kleren kan je in de kledingcontainer gooien.\n\nVragen? Bel 056 12 34 56.", "questions": [{"q": "Wanneer halen ze het restafval op?", "options": ["Elke maandag.", "Om de twee weken op woensdag.", "De eerste vrijdag van de maand."], "a": "Elke maandag.", "en": "When is general waste collected? Every Monday."}, {"q": "In welke zak moet een plastic fles?", "options": ["In de blauwe zak.", "In de grijze zak.", "In een doos."], "a": "In de blauwe zak.", "en": "Which bag does a plastic bottle go in? The blue bag."}, {"q": "Wanneer zet je het afval buiten?", "options": ["De avond voor de ophaling, na 20 uur.", "Op de dag zelf, om 6 uur.", "Wanneer je wil."], "a": "De avond voor de ophaling, na 20 uur.", "en": "When do you put the rubbish out? The evening before, after 8 pm."}, {"q": "Wat doe je met glas?", "options": ["Je brengt het naar de glasbak.", "Je zet het op maandag buiten.", "Je gooit het in de blauwe zak."], "a": "Je brengt het naar de glasbak.", "en": "What do you do with glass? Take it to the bottle bank."}], "new": "2026-12-03"}
+ ],
  "words": [
   {"id": "h3-verplicht", "ch": 3, "nl": "verplicht", "en": "compulsory", "pos": "adj", "attr": false},
   {"id": "h3-toegelaten", "ch": 3, "nl": "toegelaten", "en": "allowed", "pos": "adj", "noE": true, "attr": false},

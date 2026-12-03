@@ -50,7 +50,7 @@ const WRONG=[
  ['Mijn huis is groter als het appartement.','comp: Compare with dan: groter dan'],
  ['Ik woon graag hier, omdat het is ruim.','conj: After omdat the verb goes to the end: omdat het ruim is'],
 ];
-const RIGHT=['Je moet je gsm uitzetten.','Je mag hier niet roken.','Je mag de hond niet meebrengen.','Ik zet mijn gsm uit.','Ze draagt een rode trui met lange mouwen.',
+const RIGHT=['Vorig weekend ben ik naar Gent geweest.','Ik heb mijn sporttas op de trein vergeten.','Hebben jullie mijn tas gevonden?','Het was zonnig.','Mijn oma is de oudste.','Wie is de grootste cursist?','Op woensdag kan ik niet, maar op donderdag wel.','Mag ik de rekening?','Zet de lamp in de woonkamer!','Ik kan niet komen, want ik ben ziek.','Ik zie mijn ouders twee keer per maand.','Hoe wilt u betalen?','Het was de trein van 17.30 uur.','Je moet je gsm uitzetten.','Je mag hier niet roken.','Je mag de hond niet meebrengen.','Ik zet mijn gsm uit.','Ze draagt een rode trui met lange mouwen.',
  'Er ligt een groot, rond tapijt onder de salontafel.','Hij draagt een groot, grijs kostuum.','Er staat een kleine, vierkante glazen salontafel voor de zetel.',
  'Er hangen gestreepte gordijnen voor het raam.','In de woonkamer staat er een zetel.','Op het bed liggen er twee kussens.','Persoon 1 draagt een gestreepte jurk.',
  'Ze draagt een lederen jas.','Er zijn drie slaapkamers.','Mijn appartement is groter dan het appartement van Yumi en Ken.','Ik verhuis, want mijn appartement is te klein.',
@@ -77,6 +77,7 @@ const RIGHT=['Je moet je gsm uitzetten.','Je mag hier niet roken.','Je mag de ho
    const room=scene('sd5',seed),m5=roomModel(room);c=checkText(m5,SPEC.sd5);if(!c.ok)dirty.push(['sd5',seed,m5,c.count,c.missing.map(t),c.S.flatMap(s=>s.issues.map(i=>t(i.msg)))]);
    scene('sd1',seed).people.forEach(pp=>{const m=personModel(pp);c=checkText(m,SPEC.sd1);if(!c.ok)dirty.push(['sd1',seed,m,c.missing.map(t),c.S.flatMap(s=>s.issues.map(i=>t(i.msg)))])});
    const m3=scene('sd3',seed).rules.map(x=>x.nl).join(' ');c=checkText(m3,SPEC.sd3);if(!c.ok)dirty.push(['sd3',seed,m3,c.missing.map(t),c.S.flatMap(s=>s.issues.map(i=>t(i.msg)))])}
+  EXAM.drills.filter(d=>d.model).forEach(d=>{c=checkText(d.model,specOf(d.id));if(!c.ok)dirty.push(['writing task model',d.code,c.count,c.missing.map(t),c.S.flatMap(s=>s.issues.map(i=>t(i.msg)))])});
   [['persoon1',SPEC.sd1],['persoon2',SPEC.sd1],['kamer',SPEC.sd5],['regels',SPEC.sd3],['woning',SPEC.sd4]].forEach(([k,sp])=>{c=checkText(EXAM.models[k],sp);if(!c.ok)dirty.push(['class model',k,c.count,c.missing.map(t),c.S.flatMap(s=>s.issues.map(i=>t(i.msg)))])});
   EXAM.places.forEach(pl=>pl.rules.forEach(x=>{const g=checkSentence(x.nl).issues;if(g.length)dirty.push(['sign',x.id,x.nl,g.map(i=>t(i.msg))])}));
   return {wrong,right,tx,dirty}},[WRONG,RIGHT]);
@@ -84,7 +85,7 @@ const RIGHT=['Je moet je gsm uitzetten.','Je mag hier niet roken.','Je mag de ho
  r.wrong.forEach(x=>F(x.ok,`${x.s} → ${x.want}${x.ok?'':'\n      got: '+(x.g.join(' | ')||'(nothing)')}`));
  r.right.forEach(x=>F(x.ok,`${x.s} → no remark${x.ok?'':'\n      got: '+x.g.join(' | ')}`));
  r.tx.forEach(x=>F(x.ok,x.name+(x.ok?'':'\n      got: '+JSON.stringify(x.info))));
- F(!r.dirty.length,`every model answer (40 pictures × SD1, SD3, SD5, the class models and every sign) is clean${r.dirty.length?':\n  '+r.dirty.slice(0,8).map(d=>JSON.stringify(d)).join('\n  '):''}`);
+ F(!r.dirty.length,`every model answer (40 pictures × SD1, SD3, SD5, the class models, the writing tasks and every sign) is clean${r.dirty.length?':\n  '+r.dirty.slice(0,8).map(d=>JSON.stringify(d)).join('\n  '):''}`);
  F(!errs.length,'no errors'+(errs.length?': '+errs.join(' | '):''));
  console.log(fails?`✗ ${fails} checker cases fail`:`✓ checker: ${r.wrong.length} wrong sentences get the right message, ${r.right.length} right sentences get none`);
  await b.close();process.exitCode=fails?1:0})();

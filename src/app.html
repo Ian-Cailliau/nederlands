@@ -372,6 +372,15 @@ details.later{margin-top:12px;background:var(--paper)}
 .okline{font-size:14px;color:var(--ok);font-weight:600}
 .model{background:var(--paper);border:1px dashed var(--line);border-radius:12px;padding:10px 12px;font-size:16.5px;line-height:1.5;display:flex;flex-direction:column;gap:6px}
 .model small{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+/* listening, speaking, reading */
+.rtext{white-space:pre-line;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:16.5px;line-height:1.55;max-height:46vh;overflow:auto}
+.lbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.lplay{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:12px 20px;background:var(--blue);color:var(--on-blue);font-weight:700;font-size:17px}
+.lplay svg{width:22px;height:22px}
+.heard{font-size:16px}.heard small{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.check svg{width:20px;height:20px;vertical-align:-4px;margin-right:6px}
+.also{color:var(--muted);font-size:13.5px;margin-top:4px}
+.trans{white-space:normal;line-height:1.5}
 .wl td.say{white-space:nowrap}
 .zin .wl td.say{white-space:normal;min-width:55%}
 </style>
@@ -469,13 +478,15 @@ WL.forEach(w=>{if(w.pos==='noun')NOUNS_ALL.push(nounOf(w,1));else if(w.pos==='ad
 LEX.push(...NOUNS_ALL,...ADJ_ALL,...VERB_ALL);
 const FORMS=new Map();const putF=(k,r)=>{if(!k)return;k=lo(k);let a=FORMS.get(k);if(!a)FORMS.set(k,a=[]);if(!a.some(x=>x.e===r.e&&x.f===r.f))a.push(r)};
 NOUNS_ALL.forEach(e=>{putF(e.lw,{e,f:'sg'});if(e.pl)putF(e.pl,{e,f:'pl'});const ws=e.lw.split(' ');if(ws.length>1){putF(ws[ws.length-1],{e,f:'sg',tail:1})}});
-ADJ_ALL.forEach(e=>{if(/\s/.test(e.base))return;putF(e.base,{e,f:'base'});if(e.e!==e.base)putF(e.e,{e,f:'e'});if(e.c&&!['meer','minder','liever'].includes(e.c)){putF(e.c,{e,f:'comp'});putF(e.ce,{e,f:'compe'})}});
+const SUP_OF={goed:'best',veel:'meest',graag:'liefst',weinig:'minst'};
+ADJ_ALL.forEach(e=>{if(/\s/.test(e.base))return;if(e.c&&!e.noE){const s=SUP_OF[e.base]||(/s$/.test(e.base)?null:e.base+'st');if(s){putF(s,{e,f:'sup'});putF(s+'e',{e,f:'supe'})}}putF(e.base,{e,f:'base'});if(e.e!==e.base)putF(e.e,{e,f:'e'});if(e.c&&!['meer','minder','liever'].includes(e.c)){putF(e.c,{e,f:'comp'});putF(e.ce,{e,f:'compe'})}});
 VERB_ALL.forEach(e=>{putF(e.inf,{e,f:'inf'});putF(e.stem,{e,f:'ik'});putF(e.t,{e,f:'t'});putF(e.jij,{e,f:'jij'});putF(e.inv,{e,f:'inv'});e.alt.forEach(a=>putF(a,{e,f:'jij'}));
  if(e.pre){putF(e.main,{e,f:'pl'});putF(e.pre,{e,f:'pre'})}else putF(e.wij,{e,f:'pl'})});
 LEX.filter(e=>e.pos==='prep').forEach(e=>{if(!/\s/.test(e.word))putF(e.word,{e,f:'prep'})});
+LEX.filter(e=>e.pos==='adv'||e.pos==='other').forEach(e=>{if(!/\s/.test(e.word))putF(e.word,{e,f:e.pos})});
 /* a few past forms, so a sentence with had or was still has its verb (no agreement check on them) */
-[['had','hebben'],['hadden','hebben'],['was','zijn'],['waren','zijn'],['kon','kunnen'],['konden','kunnen'],['moest','moeten'],['mocht','mogen'],['wilde','willen'],['ging','gaan'],['stond','staan'],['lag','liggen'],['hing','hangen'],['zat','zitten']]
- .forEach(([f,inf])=>{const e=VERB_ALL.find(v=>v.inf===inf);if(e)putF(f,{e,f:'past'})});
+[['had','hebben'],['hadden','hebben'],['was','zijn'],['waren','zijn'],['kon','kunnen'],['konden','kunnen'],['moest','moeten'],['mocht','mogen'],['wilde','willen'],['ging','gaan'],['stond','staan'],['lag','liggen'],['hing','hangen'],['zat','zitten'],['vond','vinden'],['vonden','vinden'],['kreeg','krijgen'],['kwam','komen'],['deed','doen'],['zag','zien']]
+ .forEach(([f,inf])=>{const e=VERB_ALL.find(v=>v.inf===inf);if(e){putF(f,{e,f:'past'});FORMS.get(f).sort((x,y)=>(y.f==='past')-(x.f==='past'))}});/* was = past of zijn first, not ik was (wassen) */
 const FN=new Set(String(LEXX.words||'').split(/\s+/).filter(Boolean));
 LEX.forEach(e=>{const w=e.word||e.base||e.lw;if(w&&/\s/.test(w))w.split(/\s+/).forEach(x=>FN.add(x))});
 const NUMW={een:1,'één':1,twee:2,drie:3,vier:4,vijf:5,zes:6,zeven:7,acht:8,negen:9,tien:10,elf:11,twaalf:12};
@@ -492,8 +503,12 @@ const verbR=w=>lookup(w).filter(r=>r.e.pos==='verb');
 const FINITE=new Set(['ik','t','jij','inv','pl','past']);
 const finR=w=>verbR(w).filter(r=>FINITE.has(r.f)&&!(r.f==='pl'&&r.e.pre));
 const isInf=w=>verbR(w).some(r=>r.f==='inf'||(r.f==='pl'&&!r.e.pre));
-const known=w=>FORMS.has(lo(w))||FN.has(lo(w))||NUMW[lo(w)]!=null||PRON[lo(w)]||PREPS.has(lo(w))||/^\d/.test(w);
-const ALLKEYS=()=>{if(!ALLKEYS.k){const s=new Set([...FORMS.keys(),...FN,...Object.keys(NUMW),...Object.keys(PRON),...PREPS]);ALLKEYS.k=[...s].filter(k=>!/\s/.test(k))}return ALLKEYS.k};
+/* past participles (perfectum): made from every verb the app knows (ge + stem + t/d, no ge- after be-/ver-/ont-, op·ge·haald), plus the irregular ones of the books */
+const PART_IRR='gegaan gedaan gezien geweest gehad gekomen gegeten gedronken geschreven gelezen gegeven genomen gekregen gevonden gezongen gebleven gesproken gebracht gedacht gekocht gezocht bezocht geslapen gestaan gezeten gelegen gehangen gewonnen begrepen vergeten verloren gestorven gewassen gebakken gelopen gereden gevallen geholpen gezwommen geweten gekozen ontbeten gestoken gevroren gescheiden geleken gebleven opgestaan aangekomen meegenomen teruggekregen teruggevonden teruggegeven teruggebracht overgestapt rechtgestaan afgesproken ingehaald uitgegeven weggegeven weggegooid opgehaald opgeruimd ingevuld uitgegaan binnengekomen thuisgebleven klaargemaakt verzet gezet gewacht'.split(' ');
+const PARTS=(()=>{const s=new Set(PART_IRR);VERB_ALL.forEach(v=>{const m=v.main||v.inf,st=v.stem;if(!m||!st||/\s/.test(m))return;
+ const suf=/[td]$/.test(st)?'':/(t|k|f|s|ch|p)en$/.test(m)?'t':'d',ge=/^(be|ver|ont|her|er|ge)/.test(m)?'':'ge';s.add((v.pre||'')+ge+st+suf)});return s})();
+const known=w=>PARTS.has(lo(w))||FORMS.has(lo(w))||FN.has(lo(w))||NUMW[lo(w)]!=null||PRON[lo(w)]||PREPS.has(lo(w))||/^\d/.test(w);
+const ALLKEYS=()=>{if(!ALLKEYS.k){const s=new Set([...FORMS.keys(),...FN,...Object.keys(NUMW),...Object.keys(PRON),...PREPS,...PARTS]);ALLKEYS.k=[...s].filter(k=>!/\s/.test(k))}return ALLKEYS.k};
 const nounEntry=w=>{const r=nounR(w);return r.length?r[0]:null};
 const AN=a=>a==='het'?'het-word':'de-word';
 
@@ -521,7 +536,7 @@ const VOW=new Set('aeiouy'),SOUND=new Set(['sz','zs','fv','vf','dt','td']);
 function nearest(w,prefer){w=lo(w);if(w.length<3)return null;const lim=w.length<=5?1:2;
  const pick=keys=>{let best=null;for(const k of keys){if(Math.abs(k.length-w.length)>lim)continue;if(k[0]!==w[0]&&!(k[1]===w[1]&&k[0]===w[1]))continue;const E=editOps(w,k),d=E.dist;if(d>lim)continue;
    const cons=E.ops.filter(o=>o[0]==='~'&&!VOW.has(strip(o[1]))&&!VOW.has(strip(o[2]))&&!SOUND.has(o[1]+o[2])).length;
-   const late=FORMS.has(k)&&FORMS.get(k).every(r=>r.e&&r.e.src&&r.e.src.ch&&!EXAM.scope.includes(r.e.src.ch));/* a tie goes to the exam chapters' words (groete → grote, not groente) */
+   const late=FORMS.has(k)&&FORMS.get(k).every(r=>r.e&&r.e.src&&r.e.src.ch&&![1,3,4,5].includes(r.e.src.ch));/* a tie goes to the exam chapters' words (groete → grote, not groente) */
    const sc=d*10+(k.slice(-1)===w.slice(-1)?0:3)+(FORMS.has(k)?0:1)+Math.abs(k.length-w.length)*0.5+cons*1.5+(late?0.2:0);if(!best||sc<best.sc)best={d,k,sc}}return best};
  const lex=pick(ALLKEYS()),pre=prefer&&prefer.length?pick(prefer):null;
  if(pre&&(!lex||pre.d<=lex.d))return pre.k;
@@ -532,9 +547,10 @@ function nearest(w,prefer){w=lo(w);if(w.length<3)return null;const lim=w.length<
    and the facts the exam drills count (which Er-verb, which modal, adjective kinds, prepositions, nouns). */
 const WRE=/[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ'’-]*|\d+(?:[.,]\d+)?|[.,!?;:]/g;
 function tokens(s){const out=[];String(s||'').replace(WRE,(m,i)=>{out.push({raw:m,w:lo(m).replace(/’/g,"'"),i,p:/^[.,!?;:]$/.test(m)});return m});return out}
-function splitSentences(text){const out=[];String(text||'').replace(/[^.!?\n]+[.!?]*/g,m=>{const s=m.trim();if(s&&/[A-Za-zÀ-ÿ]/.test(s))out.push(s);return m});return out}
+function splitSentences(text){const out=[],P='\u2024';String(text||'').replace(/(\d)\.(?=\d)/g,'$1'+P).replace(/(\d\s?u)\.(?=\s+[a-zà-ÿ])/g,'$1'+P).replace(/[^.!?\n]+[.!?]*/g,m=>{const s=m.trim().replace(/\u2024/g,'.');if(s&&/[A-Za-zÀ-ÿ]/.test(s))out.push(s);return m});return out}
 const ERW={staan:{sg:'staat',pl:'staan',why:'stands upright'},liggen:{sg:'ligt',pl:'liggen',why:'lies flat'},hangen:{sg:'hangt',pl:'hangen',why:'hangs on the wall or from the ceiling'},zitten:{sg:'zit',pl:'zitten',why:'is a person or an animal'}};
 const ADV_START=new Set(['ook','dan','nu','hier','daar','vandaag','morgen','eerst','soms','altijd','thuis','buiten','binnen','meestal','daarna']);
+const TIME_N=new Set(['weekend','week','dag','maand','jaar','ochtend','voormiddag','middag','namiddag','avond','nacht','zomer','winter','lente','herfst','keer','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag','zondag']);
 const DETS=['de','het','deze','dit','die','dat','mijn','jouw','je','zijn','haar','uw','ons','onze','hun','jullie','een','geen',"zo'n"];
 const COP=new Set(['is','zijn','ben','bent','was','waren','wordt','worden','blijft','blijven','lijkt','lijken']);
 const NAMES=['gent','brugge','kortrijk','antwerpen','brussel','deinze','leuven','mechelen','oostende','hasselt','luik','namen','parijs','londen','amsterdam','belgië','nederland','frankrijk','duitsland','polen','spanje','italië','engeland','vlaanderen','wallonië','nederlands','frans','engels','pools','duits','spaans','italiaans','arabisch','belg','belgisch','pool'];
@@ -589,7 +605,7 @@ function checkSentence(raw,prefer){
   const want=wantE(D,pl,e.art);const fix={};const why=[];
   N.adjs.forEach(j=>{const ar=adjR(W[j].w)[0];if(!ar)return;const A=ar.e;if(A.cat)facts.cats.add(A.cat);
    if(A.noE){if(lo(W[j].w)!==A.base){fix[j]=A.base;why.push(`<b>${esc(A.base)}</b> never takes -e`)}return}
-   if(want==null)return;const cmp=ar.f==='comp'||ar.f==='compe',hasE=ar.f==='e'||ar.f==='compe';if(hasE===want)return;fix[j]=cmp?(want?A.ce:A.c):(want?A.e:A.base);
+   if(want==null)return;const cmp=ar.f==='comp'||ar.f==='compe',sup=ar.f==='sup'||ar.f==='supe',hasE=ar.f==='e'||ar.f==='compe'||ar.f==='supe';if(hasE===want)return;const sb=sup?lo(W[j].w).replace(/e$/,''):null;fix[j]=sup?(want?sb+'e':sb):cmp?(want?A.ce:A.c):(want?A.e:A.base);
    why.push(want?(pl?'plural: + e':D&&!INDEF.has(D)?`after ${esc(D)} the adjective takes -e`:`<b>${esc(e.word)}</b> is a de-word: + e`)
     :`<b>${esc(e.word)}</b> is a het-word: after ${D?esc(D):'no article'} no -e`)});
   if(why.length)iss('adj',`${[...new Set(why)].join(' · ')}: <b>${esc(npText(N,fix))}</b>`,Object.keys(fix).map(Number))});
@@ -639,13 +655,14 @@ function checkSentence(raw,prefer){
   if(b&&PRON[b.w]&&!inNP.has(V-1))subj={k0:V-1,k1:V-1,...PRON[b.w],txt:b.w,before:1};
   else{let h=V-1;if(b&&/^\d+$/.test(b.w))h=V-2;const N=NPS.find(n=>n.head===h);
    const st0=N?(N.det!=null?N.det:N.start):0;if(N&&W[st0-1]&&PREPS.has(W[st0-1].w)&&W[st0-1].w!=='en'){/* a noun after a preposition is not the subject */}
+   else if(N&&a&&PRON[a.w]&&a.w!=='het'&&TIME_N.has(W[N.head].w)){/* Vorig weekend ben ik …: a time first, the subject comes after the verb */}
    else if(N){let n=isPl(N)?'pl':'sg';const st=st0;if(W[st-1]&&W[st-1].w==='en')n='pl';subj={k0:st,k1:V-1,p:3,n,txt:W.slice(st,V).map(t=>t.w).join(' '),before:1,np:N}}}
   if(!subj&&a&&PRON[a.w]&&!(a.w==='het'&&inNP.has(V+1)))subj={k0:V+1,k1:V+1,...PRON[a.w],txt:a.w,before:0};
   if(!subj){const N=NPS.find(n=>(n.det!=null?n.det:n.start)===V+1);if(N&&V>0)subj={k0:V+1,k1:N.head,p:3,n:isPl(N)?'pl':'sg',txt:npText(N),before:0,np:N}}
   if(subj){
    const f=lo(W[V].w);let want;
    if(subj.n==='pl')want=[ve.wij];else if(subj.p===1)want=[ve.stem];else if(subj.p===2&&!subj.u)want=subj.before?[ve.jij,...ve.alt]:[ve.inv];
-   else if(subj.u)want=[ve.jij,ve.t];else if(subj.n==='any')want=[ve.t,ve.wij];else want=[ve.t];
+   else if(subj.u)want=[ve.jij,ve.t,...ve.alt];else if(subj.n==='any')want=[ve.t,ve.wij];else want=[ve.t];
    if(ve.pre&&subj.n!=='pl')want=want.map(x=>x);
    if(vr.f!=='past'&&!want.includes(f)&&!(ve.pre&&subj.n==='pl'&&f===ve.stem+'en'))iss('verb',`${esc(cap(subj.txt))} → <b>${esc(want[0])}</b>${subj.n==='pl'&&subj.np?' (plural)':''}`,[V]);
    const first=W[0].w;
@@ -653,14 +670,17 @@ function checkSentence(raw,prefer){
     iss('order',`Verb in 2nd place: after “${esc(head.join(' '))}” comes the verb, then the subject: <b>${esc(sentenceWith([...head,W[V].w,...W.slice(subj.k0,V).map(t=>t.w),...rest]))}</b>`,[V])}
    else if(subj.before&&subj.k0===0&&subj.k1<V-1){const mid=W.slice(subj.k1+1,V).map(t=>t.w);
     iss('order',`The verb comes right after the subject: <b>${esc(sentenceWith([...W.slice(0,subj.k1+1).map(t=>t.w),W[V].w,...mid,...W.slice(V+1).map(t=>t.w)]))}</b>`,[V])}}
-  else if(V===0&&!isQ)iss('subj',`Who? Start with the subject: <b>${esc(sentenceWith(['ze',...words()]))}</b> (or hij, je …)`,[0])}
+  else if(V===0&&!isQ&&!finR(W[0].w).some(r=>r.f==='ik'))/* Zet de lamp …! is an instruction (imperatief) */iss('subj',`Who? Start with the subject: <b>${esc(sentenceWith(['ze',...words()]))}</b> (or hij, je …)`,[0])}
  /* geen already holds the article: geen de hond → geen hond */
  W.forEach((t,k)=>{const nx=W[k+1];if(t.w==='geen'&&nx&&['de','het','een'].includes(nx.w))iss('neg',`geen takes the noun without ${esc(nx.w)}: <b>${esc(sentenceWith(words().filter((w,j)=>j!==k+1)))}</b>`,[k+1])});
  /* moeten / mogen / kunnen / willen + infinitive at the end · geen or niet */
  if(V>=0&&['moeten','mogen','kunnen','willen'].includes(lem)){
-  const last=W.length-1,isInfAt=k=>isInf(W[k].w)&&(k===last||!nounR(W[k].w).length);
+  let last=W.length-1;for(let k=V+1;k<W.length-1;k++)if(W[k].comma){last=k;break}
+  const isInfAt=k=>isInf(W[k].w)&&(k===last||!nounR(W[k].w).length);
   const infs=[];for(let k=V+1;k<=last;k++)if(isInfAt(k))infs.push(k);
-  if(!infs.length){if(!(last>V&&/en$/.test(W[last].w)))iss('inf',`After ${esc(W[V].w)} comes an infinitive at the end: ${V>0?esc(cap(W.slice(0,V).map(x=>x.w).join(' '))):'Je'} ${esc(W[V].w)} … <b>drinken</b>.`)}
+  /* no infinitive is fine in a question that starts with the modal (Mag ik de rekening?), in Dat kan. and in Op woensdag kan ik niet. */
+  const k2=V+2,ellip=(isQ&&V===0)||V===last||lem==='willen'||(lem==='kunnen'&&(['wel','niet'].includes(W[last].w)||(W[k2]&&['wel','niet'].includes(W[k2].w)&&(k2===last||W[k2].comma))));
+  if(!infs.length){if(!ellip&&!(last>V&&/en$/.test(W[last].w)))iss('inf',`After ${esc(W[V].w)} comes an infinitive at the end: ${V>0?esc(cap(W.slice(0,V).map(x=>x.w).join(' '))):'Je'} ${esc(W[V].w)} … <b>drinken</b>.`)}
   else if(!infs.includes(last)){const k=infs[infs.length-1];iss('order',`The infinitive goes to the end: <b>${esc(sentenceWith([...words().filter((w,j)=>j!==k),W[k].w]))}</b>`,[k])}
   W.forEach((t,k)=>{const nx=W[k+1];
    if(t.w==='geen'&&nx&&isInf(nx.w)&&!nounR(nx.w).length)iss('neg',`geen goes with a noun. Before a verb: niet: <b>${esc(sentenceWith(words().map((w,j)=>j===k?'niet':w)))}</b>`,[k]);
@@ -696,7 +716,23 @@ const NEED={
  dragen:['draagt','Use <b>draagt</b> at least once (Ze draagt …).',F=>F.some(f=>f.verbs.has('dragen'))],
  er3:['3 sentences with Er','Write at least 3 sentences with Er: <b>Er is een aparte wc.</b> <b>Er zijn drie slaapkamers.</b>',F=>F.filter(f=>f.er).length>=3],
  er3pos:['3 sentences with Er','Start at least 3 sentences with Er: <b>Er staat …</b>, <b>Er ligt …</b>, <b>Er hangt …</b>',F=>F.filter(f=>f.er).length>=3],
+ perf1:['a sentence in the perfectum','No sentence in the perfectum yet: <b>Ik heb mijn tas vergeten.</b> <b>Ik ben naar Gent gegaan.</b>',F=>F.filter(f=>isPerf(f.words)).length>=1],
+ perf2:['2 sentences in the perfectum','Write at least 2 sentences in the perfectum: <b>Ik heb een museum bezocht.</b> <b>We zijn naar de kust gegaan.</b>',F=>F.filter(f=>isPerf(f.words)).length>=2],
+ tijd:['a time word','Use a time word: <b>eerst</b>, <b>daarna</b>, <b>dan</b>, <b>gisteren</b>, <b>\'s avonds</b> …',F=>F.some(f=>f.words.some(w=>TIMEW.has(w)))],
+ wantomdat:['want or omdat','Say why, with <b>want</b> or <b>omdat</b>: <b>…, want ik ben ziek.</b>',F=>F.some(f=>f.words.includes('want')||f.words.includes('omdat'))],
+ kunnen:['kunnen','Use <b>kunnen</b>: <b>Ik kan niet komen.</b> <b>Kan ik de test inhalen?</b>',F=>F.some(f=>f.words.some(w=>['kan','kunt','kunnen'].includes(w)))],
+ sup:['a superlative','No superlative yet: <b>de oudste</b>, <b>het grootst</b>, <b>het liefst</b> …',F=>F.some(f=>f.words.some(isSup))],
+ fam3:['3 family words','Use at least 3 family words: <b>mijn broer</b>, <b>mijn schoonmoeder</b>, <b>onze kinderen</b> …',F=>new Set(F.flatMap(f=>f.words.filter(w=>FAMW().has(w)))).size>=3],
  comp2:['2 comparatives','Write at least 2 sentences with a comparative: <b>Mijn appartement is groter dan …</b>',F=>F.filter(f=>f.comp>0).length>=2]};
+/* perfectum: a form of hebben / zijn and a participle (ge…d / ge…t / ge…en, be- / ver- / ont- without ge-, separable: op·ge·haald) */
+const AUXW=new Set(['heb','hebt','heeft','hebben','ben','bent','is','zijn']),PART_SAME=new Set(['vergeten','ontvangen','verlaten','bekomen']);
+function isPart(w){if(PART_SAME.has(w))return true;if(!/^(ge|be|ver|ont|her|er)[a-zàâçéèêëîïôûü]{2,}(d|t|en)$/.test(w)&&!/^(op|af|in|uit|mee|terug|weg|aan|over|thuis|klaar|rond|binnen|buiten|naar|voor|na|bij|samen)ge[a-zàâçéèêëîïôûü]{2,}(d|t|en)$/.test(w))return false;
+ return !ADJ_BY.has(w)&&!adjR(w).length&&!nounR(w).length&&!VERB_ALL.some(v=>v.inf===w)}
+const isPerf=W=>W.some(w=>AUXW.has(w))&&W.some(w=>PARTS.has(w)||isPart(w));
+const TIMEW=new Set(['eerst','daarna','dan','gisteren','eergisteren','vandaag','morgen','overmorgen','avonds','morgens','middags','nachts','vorig','vorige','volgend','volgende','later','nadien','toen','eindelijk']);
+const SUP_IRR=new Set(['meest','meeste','best','beste','liefst','minst','minste']);
+function isSup(w){if(SUP_IRR.has(w))return true;const m=w.match(/^(.{2,}?)(ste|st)$/);if(!m)return false;const b=m[1];return ADJ_BY.has(b)||ADJ_BY.has(b.replace(/([^aeiou])\1$/,'$1'))}
+let FAMW_=null;const FAMW=()=>FAMW_||(FAMW_=new Set([...NOUNS_ALL.filter(e=>e.src&&e.src.ch===11).flatMap(e=>[e.lw,lo(e.pl||'')]),'man','vrouw','mannen','vrouwen','kind','kinderen','mama','papa','vriend','vriendin','kleinkind','kleinkinderen'].filter(Boolean)));
 /* an e-mail: the greeting (Beste … / Dag …) and the closing (Met vriendelijke groeten, name) are not sentences */
 const GREET=/^\s*(beste|dag|hallo|hoi|dag beste|lieve|liefste)\b[^.!?\n]*,?\s*$/i,CLOSE=/(groet|groetjes|tot (snel|ziens|straks)|dikke kus|veel liefs|knuffel)/i;
 function letterParts(text){const L=String(text||'').split(/\n/);let greet=null,close=null,name=null;const body=[];
@@ -704,7 +740,7 @@ function letterParts(text){const L=String(text||'').split(/\n/);let greet=null,c
   if(CLOSE.test(t)&&t.split(/\s+/).length<=5){close=t;return}if(close&&t.split(/\s+/).length<=3&&!/[.!?]$/.test(t)){name=t;return}body.push(l)});
  return{greet,close,name,body:body.join('\n')}}
 function checkText(text,spec){spec=spec||{};let letter=null;if(spec.letter){letter=letterParts(text);text=letter.body}
- const S=splitSentences(text).map(x=>checkSentence(x)),n=S.length,F=S.map(r=>r.facts);
+ const sents=splitSentences(text),S=sents.map(x=>checkSentence(x)),n=S.length,F=S.map((r,i)=>({...r.facts,words:tokens(sents[i]).filter(t=>!t.p).map(t=>t.w)}));
  S.forEach(r=>{r.tips=r.tips.filter(t=>spec.erPos||t.k!=='erzijn').map(t=>t.msg||t)});
  let count=null;if(spec.exact&&n!==spec.exact)count=`${n} sentence${n===1?'':'s'}: write exactly ${spec.exact}.`;else if(spec.min&&n<spec.min)count=`${n} sentence${n===1?'':'s'}: write at least ${spec.min}.`;
  const missing=(spec.needs||[]).filter(k=>NEED[k]&&!NEED[k][2](F)).map(k=>NEED[k][1]);
@@ -820,6 +856,38 @@ SENTS.forEach(s=>add('h'+s.ch,s.id,st=>{const acc=[s.nl,...(s.alt||[])];
  if(st==='pick'&&Math.random()<.5)return{mode:'betek',eyebrow:'Betekenis · zin',prompt:s.nl,say:s.nl,answer:s.en,options:mc(s.en,shuffle(pool).slice(0,12)),sayAns:s.nl};
  return{mode:'vert',eyebrow:'Vertaling · zin',prompt:s.en,sub:'the whole sentence',answer:s.nl,accept:acc,options:mc(s.nl,shuffle(SENTS.filter(x=>x!==s).map(x=>x.nl).concat(EXAM.places.flatMap(P=>P.rules.map(r=>r.nl)))).slice(0,12)),sayAns:s.nl,check:g=>checkSentAnswer(g,acc)}},
  {word:s,kind:'zin'}));
+/* ---------- listening, speaking and reading: from the chapters' listening, speaking and reading lists ----------
+   ls:<sentence id>   dictation of the speaking & listening book's sentences (the phone reads, you write)
+   lt:<dialogue>:<n>  a conversation read by the phone, question n (multiple choice)
+   sp:<id>            a situation: say it out loud (speech recognition when the phone allows it, otherwise check yourself)
+   rd:<text>:<n>      a text to read, question n (multiple choice)
+   Every question counts on its own; question numbers are progress keys, so new questions go at the end. */
+const HAS_TTS='speechSynthesis' in window;
+const SKW=(ch,id,nl,neu)=>({id,ch,pos:'skill',nl,new:neu});
+const transcript=d=>`<span class="trans">${d.lines.map(l=>{const m=String(l).match(/^([^:]{1,24}):\s*(.+)$/);return m?`<b>${esc(m[1])}:</b> ${gl(m[2])}`:gl(l)}).join('<br>')}</span>`;
+if(HAS_TTS){
+ CH.filter(c=>c.ch>10).forEach(c=>(c.sentences||[]).forEach(s=>{const acc=[s.nl,...(s.alt||[])],id='ls:'+s.id;
+  add('ls',id,()=>({mode:'luister',eyebrow:'Luisteren · dictee',prompt:'Schrijf wat je hoort.',dutch:1,listen:[s.nl],answer:s.nl,accept:acc,sayAns:s.nl,after:`= ${esc(s.en)}`,check:g=>checkSentAnswer(g,acc)}),
+   {pattern:1,block:'cf:ls',word:SKW(c.ch,id,s.nl,s.new),kind:'ls'})}));
+ CH.forEach(c=>(c.listening||[]).forEach(d=>d.questions.forEach((x,k)=>{const id=`lt:${d.id}:${k+1}`;
+  add('ls',id,()=>({mode:'luister',eyebrow:'Luisteren · gesprek',prompt:x.q,say:x.q,listen:d.lines,choice:1,options:shuffle(x.options),answer:x.a,sayAns:x.a,note:x.en,after:transcript(d)}),
+   {pattern:1,block:'cf:ls',word:SKW(c.ch,id,d.nl,d.new),kind:'lt'})})));
+}
+CH.forEach(c=>(c.speaking||[]).forEach(p=>{const id='sp:'+p.id,acc=p.answers;
+ add('sp',id,()=>({mode:'spreek',eyebrow:'Spreken · '+(p.free?'vertel':'zeg het'),prompt:p.nl,dutch:1,sub:p.en,speak:1,free:!!p.free,answer:acc[0],accept:acc,sayAns:acc[0],check:g=>checkSpoken([g],acc)}),
+  {pattern:1,block:'cf:sp',word:SKW(c.ch,id,p.nl,p.new),kind:'sp'})}));
+CH.forEach(c=>(c.reading||[]).forEach(r=>(r.questions||[]).forEach((x,k)=>{if(!x.options)return;const id=`rd:${r.id}:${k+1}`;
+ add('rd',id,()=>({mode:'lees',eyebrow:'Lezen · '+r.nl,prompt:x.q,say:x.q,text:r.text,choice:1,options:shuffle(x.options),answer:x.a,sayAns:x.a,note:x.en}),
+  {pattern:1,block:'cf:rd',word:SKW(c.ch,id,r.nl,r.new),kind:'rd'})})));
+/* a spoken answer: the phone's transcript against the accepted answers (numbers as words, no punctuation, small slips allowed) */
+const NUMS_W=['nul','een','twee','drie','vier','vijf','zes','zeven','acht','negen','tien','elf','twaalf','dertien','veertien','vijftien','zestien','zeventien','achttien','negentien','twintig'];
+const spN=s=>strip(norm(String(s||'').replace(/€/g,' euro ').replace(/\d+/g,d=>NUMS_W[+d]||d))).replace(/\b(okay|ok)\b/g,'oke').replace(/\s+/g,' ').trim();
+function checkSpoken(alts,acc){const A=acc.map(spN);let best=null;
+ for(const h of alts){const H=spN(h);if(!H)continue;if(A.includes(H))return{res:'right',heard:h};const hw=H.split(' ');
+  A.forEach(a=>{const aw=a.split(' '),hit=aw.filter(w=>hw.includes(w)).length/aw.length;if(!best||hit>best.hit)best={hit,h,extra:hw.length-aw.length}})}
+ const heard=(best&&best.h)||alts[0]||'';
+ if(best&&best.hit>=.85&&best.extra<=3)return{res:'right',heard,msg:`The app heard: “${esc(heard)}”. Close enough!`};
+ return{res:'wrong',heard,msg:`The app heard: “${esc(heard)}”. If you said it right, tap <b>Was ook juist</b>.`}}
 /* de of het? */
 function artNote(e){const t=[`${e.art} ${e.word}`];if(/je$/.test(e.lw))t.push('-je words are always het');if(e.pl)t.push(`plural: de ${e.pl}`);return t.join(' · ')}
 function checkArt(g,e){const G=norm(g);if(G===e.art||G===`${e.art} ${e.lw}`)return{res:'right'};const m=G.match(/^(de|het)\b/);
@@ -883,6 +951,8 @@ const DECK_TXT={h1:{pl:'H1 · Wie is wie?',en:'clothes, colours and patterns'},h
 const DECKS={};[1,5,3,4,...CH.map(c=>c.ch).sort((a,b)=>a-b)].forEach(n=>{const c=CH.find(x=>x.ch===n);if(c&&!DECKS['h'+n])DECKS['h'+n]=DECK_TXT['h'+n]||{pl:`${c.label||'H'+n} · ${c.title}`,en:c.en||''}});
 Object.assign(DECKS,{lw:{pl:'De of het?',en:'the article of every noun'},mv:{pl:'Meervoud',en:'plurals'},aj:{pl:'Adjectief + e',en:'een groen hemd · het groene hemd'},
  ez:{pl:'Er staat · ligt · hangt',en:'Er-sentences about a room'},rg:{pl:'Regels',en:'Je moet · Je mag · geen · niet'}});
+if(ITEMS.some(i=>i.deck==='ls'))DECKS.ls={pl:'Luisteren',en:'dictation and conversations, read by the phone'};
+Object.assign(DECKS,{sp:{pl:'Spreken',en:'say it out loud: the market, the phone, the café …'},rd:{pl:'Lezen',en:'short texts with questions'}});
 
 /* ---------- the learning path: what the exam needs first ---------- */
 const W_=it=>it.word||{};
@@ -895,6 +965,7 @@ const STAGES=[
  {n:'Meervoud',en:'plurals of clothes and furniture',m:it=>it.kind==='mv'&&(W_(it).ch===1||W_(it).ch===5)},
  {n:'Wat moet ik doen?',en:'chapter 3: post, cards, rubbish',m:it=>W_(it).ch===3},
  {n:'Het appartement',en:'chapter 4: rooms, renting, adjectives',m:it=>W_(it).ch===4},
+ ...CH.filter(c=>![1,3,4,5].includes(c.ch)).map(c=>({n:`${c.label||'H'+c.ch} · ${c.title}`,en:c.en||'',m:it=>W_(it).ch===c.ch})),
  {n:'Nog meer',en:'everything else',m:()=>true}];
 ITEMS.forEach((it,i)=>{it.stage=STAGES.findIndex(s=>s.m(it));it.pos=i;it.kind=it.kind||'word';if(it.pattern)it.kind=it.kind;it.isNew=isNew(it.word||it.rule)});
 /* new content (marked "new" by the add-content procedure) comes first within its stage */
@@ -951,13 +1022,16 @@ function wsample(items,n){const pool=items.map(it=>({it,w:weight(it.id)}));const
  while(out.length<n&&pool.length){let t=pool.reduce((s,p)=>s+p.w,0),r=Math.random()*t,k=0;for(;k<pool.length-1;k++){r-=pool[k].w;if(r<=0)break}out.push(pool.splice(k,1)[0].it)}return out}
 const EXAM_DAY=(()=>{const [y,m,d]=EXAM.date.split('-').map(Number);return new Date(y,m-1,d)})();
 const daysLeft=()=>{const n=new Date();return Math.round((EXAM_DAY-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5)};
-const DAYS_NL=['zo','ma','di','wo','do','vr','za'],DAYS_EN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],MONTH_EN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const DAYS_NL=['zo','ma','di','wo','do','vr','za'],DAYS_EN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],MONTH_NL=['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'],MONTH_EN=['January','February','March','April','May','June','July','August','September','October','November','December'];
 
 /* ---------- speech: the phone's Flemish voice (iPhone: Ellen), or any Dutch voice ---------- */
 const canSpeak='speechSynthesis' in window;let nlVoice=null;
 function loadVoices(){try{const v=speechSynthesis.getVoices();nlVoice=v.find(x=>/^nl[-_]BE/i.test(x.lang))||v.find(x=>/ellen/i.test(x.name))||v.find(x=>/^nl/i.test(x.lang))||null}catch(e){}}
 if(canSpeak){loadVoices();try{speechSynthesis.onvoiceschanged=loadVoices}catch(e){}}
 function say(t){if(!canSpeak||!t)return;try{const u=new SpeechSynthesisUtterance(String(t).replace(/___/g,'…'));u.lang=nlVoice?nlVoice.lang:'nl-BE';if(nlVoice)u.voice=nlVoice;u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function sayLines(lines,rate){if(!canSpeak||!lines)return;try{speechSynthesis.cancel();const who=[],nl=speechSynthesis.getVoices().filter(v=>/^nl/i.test(v.lang));
+ lines.forEach(l=>{const m=String(l).match(/^([^:]{1,24}):\s*(.+)$/),s=m?m[1]:'',t=m?m[2]:String(l);let k=who.indexOf(s);if(k<0){who.push(s);k=who.length-1}
+  const u=new SpeechSynthesisUtterance(t),v=k%2&&nl.length>1?nl.find(x=>x!==nlVoice)||nlVoice:nlVoice;u.lang=v?v.lang:'nl-BE';if(v)u.voice=v;u.rate=rate||.9;u.pitch=k%2?.85:1;speechSynthesis.speak(u)})}catch(e){}}
 const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
 const spkBtn=t=>canSpeak&&t?`<button class="spk" data-say="${esc(t)}" aria-label="Play audio">${SPK}</button>`:'';
 let autoAudio=true;try{autoAudio=localStorage.getItem('nl-test12-audio')!=='0'}catch(e){}
@@ -1063,7 +1137,7 @@ function startDrill(key){const d=DRILLS.find(x=>x[0]===key);const keys=new Set()
  start(shuffle(pick5).map(it=>({it,st:'write',slot:'fix'})),'Reeks · '+d[1],false,{drill:1})}
 const AKEY=new Map();
 function answerKey(it){if(AKEY.has(it.id))return AKEY.get(it.id);let k=null;
- if(!/^(lw|aj|ez|rg):/.test(it.id)){const q=it.make('write');const a=(q.accept&&q.accept[0])||q.answer;if(a)k=strip(norm(a))}
+ if(!/^(lw|aj|ez|rg|ls|lt|sp|rd):/.test(it.id)){const q=it.make('write');const a=(q.accept&&q.accept[0])||q.answer;if(a)k=strip(norm(a))}
  AKEY.set(it.id,k);return k}
 function planRound(pool){const P=piles(pool),M=mix(),B=newBudget(P);let {fresh,used}=pickNew(P.unseen,B.n);
  const byDue=(a,b)=>((S[a.id].due??0)-(S[b.id].due??0))||Math.random()-.5;
@@ -1122,9 +1196,10 @@ function home(){sheetOff();delete app.dataset.mode;
  app.innerHTML=`
  ${THEME_BAND}
  <header class="hd2">${LOGO}<div class="t">
-   <p class="eyebrow">${L(`Schriftelijk examen · H${EXAM.scope.join(', ')}`,`written exam · chapters ${EXAM.scope.join(', ')}${EXAM.noPerfectum?' · no perfectum':''}`)}</p>
-   <h1>${L(`${DAYS_NL[ed.getDay()]} ${ed.getDate()} oktober`,`${DAYS_EN[ed.getDay()]} ${ed.getDate()} ${MONTH_EN[ed.getMonth()]}`)}</h1>
-   <p class="when2">${when}</p></div>
+   <p class="eyebrow">${L(`${EXAM.title} · ${EXAM.scopeNl||'H'+EXAM.scope.join(', ')}`,`${EXAM.skills||'exam'}${EXAM.goalNote?' · '+EXAM.goalNote:''}`)}</p>
+   <h1>${L(`${DAYS_NL[ed.getDay()]} ${ed.getDate()} ${MONTH_NL[ed.getMonth()]}`,`${DAYS_EN[ed.getDay()]} ${ed.getDate()} ${MONTH_EN[ed.getMonth()]}${EXAM.dateNl?' ('+EXAM.dateNl+')':''}`)}</h1>
+   <p class="when2">${when}</p>
+   ${(EXAM.also||[]).map(a=>{const d=new Date(a.date+'T12:00');return `<p class="also">${L(`${a.nl} · ${DAYS_NL[d.getDay()]} ${d.getDate()} ${MONTH_NL[d.getMonth()]}`,`${a.en||a.nl}: ${a.skills||''}`)}</p>`}).join('')}</div>
   <button class="grade-wrap" id="gradeb"><span class="grade">${g.n}<small>/10</small></span><span class="grade-lbl">${L(g.name,`${g.en} · ${g.n} out of 10`,'Flemish school marks: zeer goed, goed, voldoende, onvoldoende','Forecast from how many terms you know: known = right twice in a row, the last time written without a hint; a recent mistake counts half.')}</span></button></header>
  ${(()=>{let ok=false;try{ok=localStorage.getItem('nl-hint1')==='1'}catch(e){}return ok?'':'<p class="hint1" id="hint1">Tap a Dutch word, or hold a button, to see what it means. <button class="sy-link" id="hint1x">OK</button></p>'})()}
  <section class="today2">
@@ -1200,6 +1275,9 @@ const topBar=(cur)=>`<div class="qtop"><button class="qx" id="qx" aria-label="St
 const ROWSAY=(say,a,b)=>`<tr class="sayrow" data-say="${esc(say)}"><td>${a}</td><td>${b}</td></tr>`;
 const tab=(rows,head)=>`<div class="tw"><table class="btab">${head?`<thead><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr></thead>`:''}<tbody>${rows.map(([say,a,b])=>ROWSAY(say,a,b)).join('')}</tbody></table></div>`;
 const BLOCKS={
+ 'cf:ls':{eyebrow:'Luisteren · zo werkt het',title:'Listen, then answer',note:'Turn the sound on.',html:()=>`<div class="fam"><p>The phone reads a sentence or a short conversation. Tap <b>Luister</b> to hear it again, or <b>Langzaam</b> to hear it slower, as often as you like.</p><p><b>Dictee</b>: write the sentence you hear. <b>Gesprek</b>: pick the right answer. After you answer, you see the text.</p></div>`},
+ 'cf:sp':{eyebrow:'Spreken · zo werkt het',title:'Say it out loud',note:'Speak, don\'t just think it: that is what the exam asks.',html:()=>`<div class="fam"><p>You get a situation, like on the speaking exam. Say your answer out loud in Dutch.</p><p>${SRC?'Tap <b>Spreek</b>: the app listens and checks what you said. Or say it out loud and tap <b>Toon antwoord</b>.':'Say it out loud, then tap <b>Toon antwoord</b>.'} Compare with the model, listen to it, and be honest: <b>Goed gezegd</b> or <b>Nog niet</b>.</p></div>`},
+ 'cf:rd':{eyebrow:'Lezen · zo werkt het',title:'Read, then answer',note:'Tap a Dutch word to see what it means.',html:()=>`<div class="fam"><p>Read the text, then answer the question. Every question about a text is its own exercise, so you will see the same text a few times. That is fine: on the exam you also read a text more than once.</p></div>`},
  'cf:lw':{eyebrow:'Lidwoord · één regel',title:'de of het?',concept:1,html:()=>tab(NOUNS.filter(e=>e.src.ch===1||e.src.ch===5).filter((e,k,a)=>e.art==='het'||a.filter(x=>x.art==='de').indexOf(e)<3).slice(0,9).map(e=>[`${e.art} ${e.word}`,`<b class="end">${e.art}</b> ${esc(e.word)}`,esc(e.en)]))+`<div class="fam"><p>Learn every noun with its article: you will write <b>de</b> or <b>het</b>. The plural is always <b>de</b> (de hemden). Words ending in <b>-je</b> are het-words (het nachtkastje).</p><p>After <b>een</b> you can't see the article, but the adjective shows it: een groot huis, een grote tafel.</p></div>`},
  'cf:mv':{eyebrow:'Meervoud · de regels',title:'one → more',concept:1,html:()=>tab([['de jas, de jassen','de jas','de <b class="end">jassen</b> · short vowel: double the s'],['de rok, de rokken','de rok','de <b class="end">rokken</b>'],['de laars, de laarzen','de laars','de <b class="end">laarzen</b> · s becomes z'],['de muur, de muren','de muur','de <b class="end">muren</b> · long vowel written once'],['de sjaal, de sjaals','de sjaal','de <b class="end">sjaals</b> · + s'],['de tafel, de tafels','de tafel','de <b class="end">tafels</b> · -el, -er, -en: + s'],['de sofa, de sofa\'s','de sofa','de <b class="end">sofa\'s</b> · after a, o, u: \'s']])+`<div class="fam"><p>Most nouns: <b>+ en</b>, with the spelling rules. Plurals always take <b>de</b>.</p></div>`},
  'cf:aj':{eyebrow:'Adjectief · één regel',title:'+ e or not?',concept:1,html:()=>tab([['een groen hemd','een groen hemd','het-word after een: <b class="end">no -e</b>'],['het groene hemd','het groene hemd','after het (de, dit, mijn …): <b class="end">+ e</b>'],['een groene jas','een groene jas','de-word: <b class="end">+ e</b>'],['groene hemden','groene hemden','plural: <b class="end">+ e</b>'],['het hemd is groen','het hemd is groen','after is / zijn: <b class="end">no -e</b>'],['een houten tafel','een houten tafel','-en, -e, plastic, effen: <b class="end">never -e</b>']])+`<div class="fam"><p>Spelling with -e: groot → <b>grote</b> (long vowel once), wit → <b>witte</b> (short vowel: double), grijs → <b>grijze</b>, lief → <b>lieve</b>.</p></div>`},
@@ -1210,14 +1288,20 @@ const blockSeen=n=>!!(S._bk&&S._bk[n]);
 function showBlock(cur,name){const B=blockDef(name);
  app.innerHTML=`${topBar(cur)}
  <article class="card intro"><p class="eyebrow">${esc(B.eyebrow)}<span class="tag">nieuw</span></p><h2 class="prompt">${esc(B.title)}</h2>${B.html}
-  <p class="note">${canSpeak?'Tap a row to hear it. ':''}From here these are written straight away.</p></article>
+  <p class="note">${B.note||(canSpeak?'Tap a row to hear it. ':'')+'From here these are written straight away.'}</p></article>
  <div class="two"><button class="check" id="got">${L('Begrepen!','got it')}</button></div>`;
  $('#qx').onclick=home;
  $('#got').onclick=()=>{S._bk={...(S._bk||{}),[name]:1};save();ask()};
  $('#got').focus({preventScroll:true})}
 
 /* ---------- modes: what kind of exercise this is ---------- */
+const MIC=MI('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/>'),EAR=MI('<path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/>'),BOOK=MI('<path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2z"/><path d="M22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/>');
+Object.assign(DICON,{ls:EAR,sp:MIC,rd:BOOK});
+const SRC=window.SpeechRecognition||window.webkitSpeechRecognition||null;
 const MODES={
+ luister:{nl:'Luisteren',en:'listening',gr:'listen, then answer',ic:EAR},
+ spreek:{nl:'Spreken',en:'speaking',gr:'say it out loud',ic:MIC},
+ lees:{nl:'Lezen',en:'reading',gr:'read, then answer',ic:BOOK},
  betek:{nl:'Betekenis',en:'meaning',gr:'Dutch → English',ic:MI('<path d="M4 19V5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2"/><path d="M8 7h6M8 11h4"/>')},
  vert:{nl:'Vertaling',en:'translation',gr:'English → Dutch; nouns with de or het',ic:MI('<path d="M3 5h8"/><path d="M7 3v2c0 4-2 7-4 8"/><path d="M5 9c1 2 3 3.5 5 4"/><path d="m12 21 4.5-10L21 21"/><path d="M13.5 18h6"/>')},
  lidw:{nl:'Lidwoord',en:'article',gr:'de or het?',ic:DICON.lw.replace('<svg','<svg')},
@@ -1251,6 +1335,7 @@ function ask(){hideTip();sheetOff();delete app.dataset.mode;
  const q=cur.it.make(cur.st==='pick'?'pick':'write');cur.q=q;
  if(cur.st==='pick'&&!q.options)cur.st='write';
  q.kind=cur.st==='intro'?'intro':cur.st==='pick'?'mc':'type';
+ if(q.choice&&q.kind==='type')q.kind='choice';
  const canHint=!sess.test&&q.kind==='type';let usedHint=false;
  const H=headHTML(cur,q);app.dataset.mode=H.m;const sub=subOf(q);
 
@@ -1270,18 +1355,22 @@ function ask(){hideTip();sheetOff();delete app.dataset.mode;
   $('#got').focus({preventScroll:true});
   return}
 
- const dutchPrompt=q.say||/___|·/.test(q.prompt)||q.mode==='lidw'||q.mode==='meerv'||q.mode==='adj';
+ if(q.speak)return askSpeak(cur,q,H,sub);
+ const dutchPrompt=q.say||q.dutch||/___|·/.test(q.prompt)||q.mode==='lidw'||q.mode==='meerv'||q.mode==='adj';
  app.innerHTML=`${topBar(cur)}
  <article class="card">${H.html}
+  ${q.text?`<div class="rtext">${gl(q.text)}</div>`:''}
+  ${q.listen?`<div class="lbar"><button class="lplay" id="lp" type="button">${SPK}<span>${L('Luister','listen')}</span></button><button class="ghost" id="lslow" type="button">${L('Langzaam','slower')}</button></div>`:''}
   <div class="prow">${promptHTML(q,null,dutchPrompt)}${spkBtn(q.say)}</div>${sub?`<p class="sub">${esc(sub)}</p>`:''}
   <p class="hint" id="hintx" hidden>${esc(hintOf(q))}</p></article>
- ${q.kind==='mc'
+ ${q.kind==='mc'||q.kind==='choice'
   ?`<div class="opts">${q.options.map((o,i)=>`<button class="opt" data-i="${i}"><kbd class="kn">${i+1}</kbd><span class="ot">${esc(o)}</span></button>`).join('')}</div><p class="ktyped" id="ktyped" hidden></p>`
   :`<form class="typed" id="tf"><input id="ti" type="text" lang="nl" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Your answer" placeholder="Schrijf in het Nederlands…">
      <div class="two"><button class="check" type="submit">${L('Controleer','check')}</button>${canHint?'<button class="next alt" type="button" id="hb">'+L('Tip','hint')+'</button>':''}</div></form>`}
  <div id="fb"></div>`;
  $('#qx').onclick=home;
- if(q.kind==='mc'){const right=q.answer;app.querySelectorAll('.opt').forEach(btn=>btn.onclick=()=>{if(btn.classList.contains('done'))return;
+ if(q.listen){const lp=$('#lp'),ls=$('#lslow');lp.onclick=()=>sayLines(q.listen,.9);ls.onclick=()=>sayLines(q.listen,.65);setTimeout(()=>{if(sess&&sess.queue[sess.i]===cur&&!sess.answeredAt)sayLines(q.listen,.9)},300)}
+ if(q.kind==='mc'||q.kind==='choice'){const right=q.answer;app.querySelectorAll('.opt').forEach(btn=>btn.onclick=()=>{if(btn.classList.contains('done'))return;
    const isOk=o=>o===right;const given=q.options[+btn.dataset.i],res=isOk(given)?'right':'wrong';
    app.querySelectorAll('.opt').forEach(x=>{x.classList.add('done');x.setAttribute('aria-disabled','true');const o=q.options[+x.dataset.i];if(isOk(o))x.classList.add('right');else if(x===btn)x.classList.add('wrong');
     const mn=meaningOf(o,q);if(mn){x.classList.add('gw','gw-plain');x.dataset.g=mn;if(x===btn&&!isOk(o))x.insertAdjacentHTML('beforeend',`<span class="omean">${esc(mn)}</span>`)}});
@@ -1293,6 +1382,29 @@ function ask(){hideTip();sheetOff();delete app.dataset.mode;
      if(usedHint&&r.res==='right')r.res='hint';
      ti.readOnly=true;app.querySelector('#tf .two').hidden=true;finish(r.res,ti.value,r.msg,false,r)}}
 }
+
+/* ---------- speaking: say it, then the phone checks (speech recognition) or you check yourself against the model ---------- */
+function askSpeak(cur,q,H,sub){q.kind='speak';
+ app.innerHTML=`${topBar(cur)}
+ <article class="card">${H.html}<div class="prow"><h2 class="prompt">${gl(q.prompt)}</h2></div>${sub?`<p class="sub">${esc(sub)}</p>`:''}<div id="spres"></div></article>
+ <div class="two" id="spb">${SRC?`<button class="check" id="mic" type="button">${MIC}<span>${L('Spreek','speak')}</span></button>`:''}<button class="next alt" id="show" type="button">${L('Toon antwoord','show the answer')}</button></div>
+ <p class="note" id="spn">${SRC?'Tap Spreek and say your answer in Dutch. Or say it out loud and tap Toon antwoord.':'Say your answer out loud, then tap Toon antwoord and check yourself.'}</p>
+ <div id="fb"></div>`;
+ $('#qx').onclick=home;
+ const done=(res,heard)=>{const b=$('#spb');if(b)b.hidden=true;finish(res,heard||'',null,false)};
+ const selfCheck=heard=>{$('#spn').hidden=true;
+  $('#spres').innerHTML=`${heard?`<p class="heard"><small>${L('Ik hoorde','what the phone heard')}</small>“${esc(heard)}”</p>`:''}<div class="model"><small>${q.free?L('Een voorbeeld','an example'):L('Het antwoord','the answer')}</small><div class="ansline"><p>${gl(q.answer)}</p>${spkBtn(q.answer)}</div>${!q.free&&q.accept.length>1?`<p class="note">Also right: ${q.accept.slice(1,4).map(esc).join(' · ')}</p>`:''}</div>`;
+  $('#spb').outerHTML=`<div class="two" id="spb"><button class="check" id="sok" type="button">${L('Goed gezegd','I said it right')}</button><button class="next alt" id="sno" type="button">${L('Nog niet','not yet')}</button></div>`;
+  if(autoAudio)say(q.answer);
+  $('#sok').onclick=()=>{q.kind='self';done('right',heard)};$('#sno').onclick=()=>{q.kind='self';done('wrong',heard)}};
+ $('#show').onclick=()=>selfCheck('');
+ const mic=$('#mic');if(mic)mic.onclick=()=>{let rec;try{rec=new SRC()}catch(e){return selfCheck('')}
+  const lab=mic.querySelector('span');rec.lang='nl-BE';rec.interimResults=false;rec.maxAlternatives=3;let got=false;mic.disabled=true;lab.textContent='Ik luister…';
+  rec.onresult=e=>{got=true;const alts=[...e.results[0]].map(a=>a.transcript);if(q.free)return selfCheck(alts[0]);
+   const r=checkSpoken(alts,q.accept);q.kind='type';$('#spn').hidden=true;const b=$('#spb');if(b)b.hidden=true;finish(r.res,r.heard,r.msg,false,r)};
+  rec.onerror=e=>{got=true;mic.disabled=false;lab.textContent='Spreek';$('#spn').textContent=/not-allowed/.test(e.error)?'This app may not use the microphone. Say it out loud and tap Toon antwoord.':'I didn\'t hear anything. Try again, or tap Toon antwoord.'};
+  rec.onend=()=>{if(!got){mic.disabled=false;lab.textContent='Spreek'}};
+  try{rec.start()}catch(e){selfCheck('')}}}
 
 const MARKS={hint:['Goed, met een tip.'],right:['Goed zo!','Super!','Proficiat!','Amai, goed!','Perfect!'],accent:['Bijna! Let op de schrijfwijze.'],wrong:['Oei…','Nog niet.','Helaas…']};
 function finish(res,given,msg,quick,r){r=r||{};
@@ -1329,7 +1441,7 @@ function finish(res,given,msg,quick,r){r=r||{};
   later:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>',
   hide:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z"/><path d="M4 4l16 16"/></svg>'};
  const acts=[];
- if(res!=='right'&&res!=='hint'&&tgt)acts.push(`<button class="act" id="drill">${IC.pen}${L('Schrijf 3×','write it 3 times')}</button>`);
+ if(res!=='right'&&res!=='hint'&&tgt&&q.kind!=='choice')acts.push(`<button class="act" id="drill">${IC.pen}${L('Schrijf 3×','write it 3 times')}</button>`);
  if(res==='wrong'&&q.kind==='type'&&counts)acts.push(`<button class="act ov" id="ov">${IC.ok}${L('Was ook juist','my answer was correct too')}</button>`);
  if(res==='right'&&counts&&!sess.test)acts.push(`<button class="act ov" id="easy">${IC.later}${L('Te makkelijk','too easy · later','','Pushes this term further back.')}</button>`);
  if(!(sess.test||cur.practice))acts.push(`<button class="act ov hidebtn" id="hideit">${IC.hide}${L('Verberg','hide this term')}</button>`);
@@ -1337,7 +1449,8 @@ function finish(res,given,msg,quick,r){r=r||{};
   q.note&&(res!=='right'||q.kind==='mc')&&!(msg||'').replace(/<[^>]*>/g,'').includes(q.note)?esc(q.note):'',
   res==='hint'?'Write it once without the hint and it counts as known.':'',
   res==='accent'?'Spelling counts on the exam, so this one stays on your list.':'',
-  warmup?'Warm-up: you write it later this round, and that answer counts. Tap any option to see what it means.':''].filter(Boolean);
+  warmup?'Warm-up: you write it later this round, and that answer counts. Tap any option to see what it means.':'',
+  q.after||''].filter(Boolean);
  const mark=r.mark&&res!=='right'?r.mark:pick(MARKS[res]);
  $('#fb').innerHTML=`<div class="fb sheet ${cls}" role="region" aria-label="Result"><span class="grip" aria-hidden="true"></span>
   <p class="mark">${esc(mark)}</p>
@@ -1422,8 +1535,8 @@ function sheet(){
  const het=NOUNS.filter(e=>e.art==='het');
  app.innerHTML=`
  <header class="row"><p class="eyebrow">Spiekbriefje · cheat sheet</p><h1>${L('Alles voor het examen','everything for the exam')}</h1>
-  <p class="lede">${esc(EXAM.title)}: ${esc(EXAM.product||'')} · chapters ${EXAM.scope.join(', ')}${EXAM.noPerfectum?' · no perfectum':''}. ${canSpeak?'Tap blue Dutch text to hear it.':''}</p></header>
- <details open><summary>Het examen · 4 schrijftaken</summary>
+  <p class="lede">${esc(EXAM.title)} · ${esc(EXAM.skills||'')} · ${esc(EXAM.product||'')}${EXAM.noPerfectum?' · no perfectum':''}. ${canSpeak?'Tap blue Dutch text to hear it.':''}</p></header>
+ <details open><summary>Schrijven · ${EXAM.drills.length} schrijftaken</summary>
   ${EXAM.drills.slice().sort((a,b)=>a.code.localeCompare(b.code)).map(d=>`<p class="rule"><b>${esc(d.code)} · ${esc(d.nl)}</b><br>${esc(d.task)}</p>`).join('')}
  </details>
  <details><summary>de of het? · het-woorden</summary>
@@ -1646,6 +1759,7 @@ let UNI=null;const universe=id=>{if(!UNI){const lw=nl=>{const e=nounNL(nl);retur
 const NOUN_BY_LW=new Map(NOUNS_ALL.filter(e=>e.art).map(e=>[e.lw,e]));
 const SPEC={sd1:{min:4,needs:['dragen','colour']},sd5:{exact:6,erPos:true,needs:['er-staan','er-liggen','er-hangen','colour','material','pattern','shape','preps']},
  sd3:{exact:5,needs:['moet','mag','geen','niet']},sd4:{min:9,letter:true,needs:['er3','comp2']}};
+const specOf=id=>SPEC[id]||(EXAM.drills.find(d=>d.id===id)||{}).spec||{};
 function scene(id,seed){const R=rng(seed);if(id==='sd1')return{people:[makePerson(R,1),makePerson(R,2)]};if(id==='sd5')return makeRoom(R);if(id==='sd3')return makeSigns(R);return{}}
 function examView(id){hideTip();closeReview();sheetOff();view='exam';sess=null;nav.hidden=true;app.className='app quiz';app.dataset.mode='examen';
  const D=EXAM.drills.find(d=>d.id===id),st=exState(),cur=st[id]=st[id]||{};if(!cur.seed)cur.seed=(Math.random()*1e9)|0;exSave(st);
@@ -1656,12 +1770,13 @@ function examView(id){hideTip();closeReview();sheetOff();view='exam';sess=null;n
  if(id==='sd3'){pic=`<div class="pic" style="flex-direction:column;align-items:center">${signsHTML(sc)}</div>`;en=sc.rules.map(r=>r.en)}
  if(id==='sd4'){pic=`<div class="card"><p class="eyebrow">${L('E-mail van je leerkracht','e-mail from your teacher')}</p><p style="white-space:pre-line">${gl(D.mail)}</p></div>
    <div class="card"><p class="eyebrow">${L('Vergelijk met','compare with')}</p><p><b>${gl(D.compare.nl)}</b></p><p class="note">${D.compare.facts.map(esc).join(' · ')}</p></div>`}
+ else if(D.mail)pic=`<div class="card"><p class="eyebrow">${L(D.from||'Opdracht',D.fromEn||'the task')}</p><p style="white-space:pre-line">${gl(D.mail)}</p></div>`;
  const ta=(k,label,ph)=>`${label?`<label class="tlab" for="ext${k}">${label}</label>`:''}<textarea id="ext${k}" lang="nl" autocapitalize="sentences" spellcheck="false" placeholder="${esc(ph)}" aria-label="${esc(label||'Your text')}">${esc(texts[k]||'')}</textarea><p class="count2" id="cnt${k}"></p>`;
  app.innerHTML=`<div class="qtop"><button class="qx" id="qx" aria-label="Back to home">✕</button><span class="mode">${MODES.examen.ic}${L('Examen','exam task')}</span><span class="mdet">${esc(D.code)}</span><span class="count">${S._ex&&S._ex[id]?L(`poging ${S._ex[id].n+1}`,`attempt ${S._ex[id].n+1}`):''}</span></div>
  <header class="row"><h1>${L(D.nl,D.en)}</h1><p class="task">${esc(D.task)}</p></header>
  ${pic}
- ${id!=='sd4'?`<div class="exrow"><button class="ghost" id="newpic">${L(id==='sd3'?'Andere plaats':'Nieuwe tekening','new picture')}</button><button class="ghost" id="showen">${L('In het Engels','show in English')}</button></div><ul class="enlist" id="enl" hidden>${en.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
- <form class="typed" id="exf">${two?ta(0,'Persoon 1',`Persoon 1 is een …`)+ta(1,'Persoon 2',`Persoon 2 is een …`):ta(0,'',id==='sd4'?'Beste …,\n\nIk woon in …\n\nMet vriendelijke groeten,\n…':id==='sd3'?'Je moet …':'Er staat …')}
+ ${['sd1','sd3','sd5'].includes(id)?`<div class="exrow"><button class="ghost" id="newpic">${L(id==='sd3'?'Andere plaats':'Nieuwe tekening','new picture')}</button><button class="ghost" id="showen">${L('In het Engels','show in English')}</button></div><ul class="enlist" id="enl" hidden>${en.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+ <form class="typed" id="exf">${two?ta(0,'Persoon 1',`Persoon 1 is een …`)+ta(1,'Persoon 2',`Persoon 2 is een …`):ta(0,'',D.placeholder||(id==='sd4'?'Beste …,\n\nIk woon in …\n\nMet vriendelijke groeten,\n…':id==='sd3'?'Je moet …':'Er staat …'))}
   <button class="check" type="submit">${L('Controleer','check')}</button></form>
  <div id="exres" class="chk"></div>`;
  $('#qx').onclick=()=>{saveTexts();home()};
@@ -1670,12 +1785,12 @@ function examView(id){hideTip();closeReview();sheetOff();view='exam';sess=null;n
  const areas=[...app.querySelectorAll('#exf textarea')];
  function readTexts(){return areas.map(a=>a.value)}
  function saveTexts(){const s=exState();s[id]={...(s[id]||{}),seed:cur.seed,text:readTexts()};exSave(s)}
- const spec=SPEC[id];
+ const spec=specOf(id);
  const upd=()=>areas.forEach((a,k)=>{const t=spec.letter?letterParts(a.value).body:a.value,n=splitSentences(t).length,want=spec.exact||spec.min;$('#cnt'+k).textContent=`${n} / ${want}${spec.min?'+':''} ${n===1?'zin':'zinnen'}`});
  areas.forEach(a=>a.addEventListener('input',()=>{upd();saveTexts()}));upd();
  $('#exf').onsubmit=e=>{e.preventDefault();saveTexts();showCheck(id,D,sc,readTexts())};
  if(cur.checked&&texts.some(t=>t.trim()))showCheck(id,D,sc,texts,true)}
-function showCheck(id,D,sc,texts,quiet){const spec=SPEC[id],res=[];
+function showCheck(id,D,sc,texts,quiet){const spec=specOf(id),res=[];
  if(id==='sd1')texts.forEach((t,k)=>{const p=sc.people[k];res.push({label:`Persoon ${k+1}`,r:checkText(t,{...spec,universe:universe('sd1'),scene:p.items.map(i=>({nl:i.noun,lw:[nounNL(i.noun)].filter(Boolean).flatMap(e=>[e.lw,lo(e.pl||'')])}))}),model:personModel(p)})});
  else{const extra=id==='sd5'?{universe:universe('sd5'),scene:sc.objs.map(o=>({nl:o.count>1&&o.noun.pl?`de ${o.noun.pl}`:`${o.noun.art} ${o.noun.word}`,lw:[...o.item.nouns.map(n=>(nounNL(n)||{}).lw),lo(o.noun.pl||'')].filter(Boolean)}))}:{};res.push({label:'',r:checkText(texts[0],{...spec,...extra}),model:id==='sd5'?roomModel(sc):id==='sd3'?sc.rules.map(r=>r.nl).join(' '):null})}
  const all=res.every(x=>x.r.ok),nIss=res.reduce((a,x)=>a+x.r.nIss+x.r.missing.length+(x.r.count?1:0),0),nS=res.reduce((a,x)=>a+x.r.n,0),nOk=res.reduce((a,x)=>a+x.r.S.filter(s=>!s.issues.length).length,0);
@@ -1690,11 +1805,11 @@ function showCheck(id,D,sc,texts,quiet){const spec=SPEC[id],res=[];
   ${r.missing.map(m=>`<div class="sent tip"><ul class="iss"><li><span class="wk t">${L('Nog niet','not yet')}</span>${m}</li></ul></div>`).join('')}
   ${r.tips.map(t=>`<p class="note">${t}</p>`).join('')}
   ${x.model?`<div class="model"><small>${L('Voorbeeld bij deze tekening','an example for this picture')}</small><p>${gl(x.model)}</p>${spkBtn(x.model)}</div>`:''}`};
- const bookModel=id==='sd1'?[EXAM.models.persoon1,EXAM.models.persoon2]:id==='sd5'?[EXAM.models.kamer]:id==='sd3'?[EXAM.models.regels]:[EXAM.models.woning];
+ const bookModel=id==='sd1'?[EXAM.models.persoon1,EXAM.models.persoon2]:id==='sd5'?[EXAM.models.kamer]:id==='sd3'?[EXAM.models.regels]:D.model?[D.model]:[EXAM.models.woning];
  $('#exres').innerHTML=`<div class="sum ${all?'ok':'bad'}"><p class="mark">${all?pick(['Proficiat!','Amai, perfect!','Super!']):nIss<=2?'Bijna!':'Nog wat werk'}</p>
    <p>${nOk} van ${nS} zinnen juist${nIss?` · ${nIss} ${nIss===1?'ding':'dingen'} te verbeteren`:''}</p></div>
   ${res.map(block).join('')}
-  <div class="model"><small>${L('Voorbeeld uit de les','the example from class')}</small>${bookModel.filter(Boolean).map(m=>`<p style="white-space:pre-line">${gl(m)}</p>`).join('')}</div>
+  <div class="model"><small>${D.model?L('Een voorbeeld','an example'):L('Voorbeeld uit de les','the example from class')}</small>${bookModel.filter(Boolean).map(m=>`<p style="white-space:pre-line">${gl(m)}</p>`).join('')}</div>
   <div class="exrow"><button class="ghost" id="exagain">${L('Verbeter je tekst','edit your text')} ↑</button><button class="ghost" id="exnew">${L('Nieuwe opdracht','new task')}</button></div>`;
  $('#exagain').onclick=()=>{const a=app.querySelector('#exf textarea');if(a){a.scrollIntoView({behavior:'smooth',block:'center'});a.focus({preventScroll:true})}};
  $('#exnew').onclick=()=>{const s=exState();s[id]={seed:(Math.random()*1e9)|0};exSave(s);examView(id);scrollTo(0,0)};

@@ -52,8 +52,22 @@ for f in sorted(glob.glob(ROOT + 'content/ch*.json')):
         where = f"{name} {r.get('id')}"
         for k in ('id', 'nl', 'text'):
             if not r.get(k): bad(where, f'reading text is missing "{k}"')
+        if r.get('id'): take(r['id'], where)
         for q in r.get('questions', []):
             if not q.get('q') or not q.get('a'): bad(where, 'every question has "q" and "a"')
+            if 'options' in q and (q.get('a') not in q['options'] or len(set(q['options'])) != len(q['options'])): bad(where, f'"a" must be one of the options, options all different: {q.get("q")}')
+    for d in c.get('listening', []):
+        where = f"{name} {d.get('id')}"
+        for k in ('id', 'nl', 'lines', 'questions'):
+            if not d.get(k): bad(where, f'listening is missing "{k}"')
+        if d.get('id'): take(d['id'], where)
+        for q in d.get('questions', []):
+            if not q.get('q') or q.get('a') not in (q.get('options') or []) or len(set(q.get('options') or [])) != len(q.get('options') or []): bad(where, f'every question has "q", "options" and "a" (one of the options): {q.get("q")}')
+    for s in c.get('speaking', []):
+        where = f"{name} {s.get('id')}"
+        for k in ('id', 'nl', 'en', 'answers'):
+            if not s.get(k): bad(where, f'speaking is missing "{k}"')
+        if s.get('id'): take('sp:' + s['id'], where)
 R = load(ROOT + 'content/rules.json')
 if R:
     for r in R.get('rules', []):

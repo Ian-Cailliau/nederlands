@@ -3,6 +3,9 @@
  "title": "Hoe ziet het appartement eruit?",
  "en": "What does the flat look like?",
  "sentences": [],
+ "reading": [
+  {"id": "h4-r-twee-appartementen", "nl": "Twee appartementen te huur", "en": "Two flats to rent (ads)", "text": "Appartement in Gent – te huur\nRuim appartement (85 m²) op de tweede verdieping, met lift. Twee slaapkamers, een moderne keuken en een badkamer met douche. Groot terras. Dicht bij het station.\nHuurprijs: € 850 per maand, kosten inbegrepen.\n\nAppartement in Deinze – te huur\nKlein appartement (55 m²) op het gelijkvloers. Eén slaapkamer, een ingerichte keuken en een kleine tuin. Rustige buurt. Garage.\nHuurprijs: € 620 per maand + € 60 kosten.", "questions": [{"q": "Welk appartement heeft een lift?", "options": ["Het appartement in Gent.", "Het appartement in Deinze.", "Allebei."], "a": "Het appartement in Gent.", "en": "Which flat has a lift? The one in Ghent."}, {"q": "Hoeveel slaapkamers heeft het appartement in Deinze?", "options": ["Eén.", "Twee.", "Drie."], "a": "Eén.", "en": "How many bedrooms does the Deinze flat have? One."}, {"q": "Welk appartement heeft een tuin?", "options": ["Het appartement in Deinze.", "Het appartement in Gent.", "Geen van de twee."], "a": "Het appartement in Deinze.", "en": "Which flat has a garden? The one in Deinze."}, {"q": "Waar ligt het appartement in Gent?", "options": ["Dicht bij het station.", "In een rustige buurt.", "Naast een park."], "a": "Dicht bij het station.", "en": "Where is the Ghent flat? Close to the station."}], "new": "2026-12-03"}
+ ],
  "words": [
   {"id": "h4-de-woning", "ch": 4, "nl": "de woning", "en": "home, dwelling", "pos": "noun", "art": "de", "word": "woning", "pl": "woningen"},
   {"id": "h4-het-huis", "ch": 4, "nl": "het huis", "en": "house", "pos": "noun", "art": "het", "word": "huis", "pl": "huizen"},

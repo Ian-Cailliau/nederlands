@@ -3,6 +3,9 @@
  "title": "Mijn favoriete kamer",
  "en": "My favourite room",
  "sentences": [],
+ "reading": [
+  {"id": "h5-r-mijn-woonkamer", "nl": "Mijn favoriete kamer", "en": "My favourite room", "text": "Mijn favoriete kamer is de woonkamer. Ze is niet groot, maar heel gezellig. Tegen de muur staat een grijze zetel met drie gestreepte kussens. Voor de zetel staat een ronde salontafel van glas. Op de vloer ligt een groot rood tapijt. Boven de zetel hangt een schilderij van de zee. Naast het raam staat een hoge plant. 's Avonds lees ik in de zetel en drink ik thee. De zetel heb ik in de kringwinkel gekocht: hij was heel goedkoop!", "questions": [{"q": "Wat ligt er op de vloer?", "options": ["Een groot rood tapijt.", "Drie gestreepte kussens.", "Een schilderij."], "a": "Een groot rood tapijt.", "en": "What is on the floor? A big red rug."}, {"q": "Waar hangt het schilderij?", "options": ["Boven de zetel.", "Naast het raam.", "Boven de salontafel."], "a": "Boven de zetel.", "en": "Where does the painting hang? Above the sofa."}, {"q": "Hoe ziet de salontafel eruit?", "options": ["Rond en van glas.", "Vierkant en van hout.", "Rechthoekig en van plastic."], "a": "Rond en van glas.", "en": "What does the coffee table look like? Round and glass."}, {"q": "Waar heeft de schrijver de zetel gekocht?", "options": ["In de kringwinkel.", "In een dure winkel.", "Op de markt."], "a": "In de kringwinkel.", "en": "Where did the writer buy the sofa? In the second-hand shop."}], "new": "2026-12-03"}
+ ],
  "words": [
   {"id": "h5-het-meubel", "ch": 5, "nl": "het meubel", "en": "piece of furniture", "pos": "noun", "art": "het", "word": "meubel", "pl": "meubels", "er": ["staan"]},
   {"id": "h5-de-tafel", "ch": 5, "nl": "de tafel", "en": "table", "pos": "noun", "art": "de", "word": "tafel", "pl": "tafels", "er": ["staan"]},
