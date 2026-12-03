@@ -2,7 +2,34 @@
  "ch": 1,
  "title": "Wie is wie? – kleding",
  "en": "Who is who? – clothes",
- "sentences": [],
+ "sentences": [
+  {"id": "h1-s-wie-is-wie", "nl": "Wie is wie?", "en": "Who is who?", "new": "2026-12-03"},
+  {"id": "h1-s-vrouw-met-de-rode-jas", "nl": "De vrouw met de rode jas is mijn collega.", "en": "The woman with the red coat is my colleague.", "new": "2026-12-03"},
+  {"id": "h1-s-man-met-het-geruite-hemd", "nl": "De man met het geruite hemd is Tom.", "en": "The man with the checked shirt is Tom.", "new": "2026-12-03"},
+  {"id": "h1-s-wit-hemd-effen-das", "nl": "Hij draagt een wit hemd en een effen das.", "en": "He is wearing a white shirt and a plain tie.", "new": "2026-12-03"},
+  {"id": "h1-s-gebloemde-jurk-zonder-mouwen", "nl": "Ze draagt een gebloemde jurk zonder mouwen.", "en": "She is wearing a flowered dress without sleeves.", "alt": ["Zij draagt een gebloemde jurk zonder mouwen."], "new": "2026-12-03"},
+  {"id": "h1-s-t-shirt-met-korte-mouwen", "nl": "Ik draag een T-shirt met korte mouwen.", "en": "I am wearing a T-shirt with short sleeves.", "new": "2026-12-03"},
+  {"id": "h1-s-baas-altijd-zwart-kostuum", "nl": "Mijn baas draagt altijd een zwart kostuum.", "en": "My boss always wears a black suit.", "new": "2026-12-03"},
+  {"id": "h1-s-meestal-jeansbroek-sneakers", "nl": "Ik draag meestal een jeansbroek en sneakers.", "en": "I usually wear jeans and sneakers.", "alt": ["Meestal draag ik een jeansbroek en sneakers."], "new": "2026-12-03"},
+  {"id": "h1-s-het-is-koud-vandaag", "nl": "Het is koud vandaag.", "en": "It is cold today.", "alt": ["Vandaag is het koud."], "new": "2026-12-03"},
+  {"id": "h1-s-haar-laarzen-zijn-zwart", "nl": "Haar laarzen zijn zwart.", "en": "Her boots are black.", "new": "2026-12-03"},
+  {"id": "h1-s-vind-jij-mode-belangrijk", "nl": "Vind jij mode belangrijk?", "en": "Do you think fashion is important?", "alt": ["Vind je mode belangrijk?"], "new": "2026-12-03"},
+  {"id": "h1-s-draag-jij-graag-zwarte-kleren", "nl": "Draag jij graag zwarte kleren?", "en": "Do you like wearing black clothes?", "alt": ["Draag je graag zwarte kleren?"], "new": "2026-12-03"},
+  {"id": "h1-s-foto-van-mijn-collegas", "nl": "Ik stuur je een foto van mijn collega's.", "en": "I am sending you a photo of my colleagues.", "alt": ["Ik stuur jou een foto van mijn collega's."], "new": "2026-12-03"},
+  {"id": "h1-s-hoe-ze-eruitzien", "nl": "Dan weet je hoe ze eruitzien.", "en": "Then you know what they look like.", "alt": ["Dan weet jij hoe ze eruitzien.", "Dan weet je hoe zij eruitzien."], "new": "2026-12-03"}
+ ],
+ "reading": [
+  {"id": "h1-r-antwerpse-zes", "nl": "De Antwerpse Zes", "en": "The Antwerp Six – six famous Belgian fashion designers (retold from Zo gezegd 1.2, p. 26–27)",
+   "text": "België is een klein land, maar het heeft veel goede modeontwerpers. Zes van hen zijn heel bekend: de Antwerpse Zes. Ze kennen elkaar van de Modeacademie in Antwerpen.\nHun namen zijn moeilijk voor de Britten. Daarom zeggen ze ‘The Antwerp Six’.\nAnn Demeulemeester is geboren in Kortrijk. Ze ontwerpt kleren, maar ook meubels.\nDries Van Noten is geboren in Antwerpen. Hij heeft winkels in Antwerpen en Parijs.\nDirk Bikkembergs woont en werkt in Italië. Hij ontwerpt sportkleding en schoenen.\nWalter Van Beirendonck is met pensioen, maar hij ontwerpt nog altijd kleren en juwelen. Hij woont samen met Dirk Van Saene.\nDirk Van Saene is modeontwerper en geeft les aan de Modeacademie.\nMarina Yee ontwerpt kleren en geeft les over mode in Gent.\nJe vindt hun kleren en schoenen in Londen, Parijs, Tokio, New York en nog veel andere steden.",
+   "questions": [
+    {"q": "Waar kennen de zes ontwerpers elkaar van?", "a": "Van de Modeacademie in Antwerpen.", "en": "Where do the six designers know each other from? From the fashion academy in Antwerp."},
+    {"q": "Waarom zeggen de Britten ‘The Antwerp Six’?", "a": "Omdat hun namen moeilijk zijn.", "en": "Why do the British say ‘The Antwerp Six’? Because their names are difficult."},
+    {"q": "Wie is geboren in Kortrijk?", "a": "Ann Demeulemeester.", "en": "Who was born in Kortrijk?"},
+    {"q": "Wat ontwerpt Walter Van Beirendonck nog altijd?", "a": "Kleren en juwelen.", "en": "What does Walter Van Beirendonck still design? Clothes and jewellery."},
+    {"q": "Waar geeft Marina Yee les?", "a": "In Gent.", "en": "Where does Marina Yee teach? In Ghent."}
+   ],
+   "new": "2026-12-03"}
+ ],
  "words": [
   {"id": "h1-de-bloes", "ch": 1, "nl": "de bloes", "en": "blouse", "pos": "noun", "art": "de", "word": "bloes", "pl": "bloezen"},
   {"id": "h1-het-hemd", "ch": 1, "nl": "het hemd", "en": "shirt", "pos": "noun", "art": "het", "word": "hemd", "pl": "hemden"},

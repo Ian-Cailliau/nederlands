@@ -373,6 +373,7 @@ details.later{margin-top:12px;background:var(--paper)}
 .model{background:var(--paper);border:1px dashed var(--line);border-radius:12px;padding:10px 12px;font-size:16.5px;line-height:1.5;display:flex;flex-direction:column;gap:6px}
 .model small{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .wl td.say{white-space:nowrap}
+.zin .wl td.say{white-space:normal;min-width:55%}
 </style>
 
 <main class="app" id="app"></main>
@@ -1436,7 +1437,7 @@ function sheet(){
  <details><summary>Regels · moet · mag · geen · niet</summary>
   ${t(['sentence','meaning'],EXAM.places.flatMap(p=>p.rules.slice(0,3)).map(r=>[r.nl,r.en]),[0])}
  </details>
- ${CH.map(c=>`<details><summary>H${c.ch} · ${esc(c.title)}</summary>${t(['Nederlands','plural','English'],c.words.map(w=>[w.nl,w.pl?'de '+w.pl:w.sep?'ik '+w.sep:'',w.en]),[0,1])}${(c.sentences||[]).length?`<p class="tip"><b>Dit kan ik!</b></p>${t(['zin','English'],c.sentences.map(x=>[x.nl,x.en]),[0])}`:''}</details>`).join('')}
+ ${CH.map(c=>`<details><summary>H${c.ch} · ${esc(c.title)}</summary>${t(['Nederlands','plural','English'],c.words.map(w=>[w.nl,w.pl?'de '+w.pl:w.sep?'ik '+w.sep:'',w.en]),[0,1])}${(c.sentences||[]).length?`<p class="tip"><b>Dit kan ik!</b></p><div class="zin">${t(['zin','English'],c.sentences.map(x=>[x.nl,x.en]),[0])}</div>`:''}</details>`).join('')}
  ${READ.length?`<details><summary>Leesteksten · reading</summary>${READ.map(r=>`<div class="rule"><b>${esc(r.nl)}</b>${r.en?` <span class="muted">· ${esc(r.en)}</span>`:''}<p class="say" style="white-space:pre-line">${gl(r.text)}</p>
    ${(r.questions||[]).map((q,k)=>`<details class="rq"><summary>${k+1}. ${gl(q.q)}</summary><p>${gl(q.a)}${q.en?` <span class="muted">· ${esc(q.en)}</span>`:''}</p></details>`).join('')}</div>`).join('')}</details>`:''}
  <details id="rules"><summary>Grammatica · alle regels</summary>
