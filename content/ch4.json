@@ -52,6 +52,10 @@
   {"id": "h4-oud", "ch": 4, "nl": "oud", "en": "old", "pos": "adj"},
   {"id": "h4-weinig", "ch": 4, "nl": "weinig", "en": "little, few", "pos": "adj", "attr": false},
   {"id": "h4-veel", "ch": 4, "nl": "veel", "en": "a lot, many", "pos": "adj", "attr": false},
-  {"id": "h4-dicht-bij", "ch": 4, "nl": "dicht bij", "en": "close to", "pos": "prep", "attr": false}
+  {"id": "h4-dicht-bij", "ch": 4, "nl": "dicht bij", "en": "close to", "pos": "prep", "attr": false},
+  {"id": "h4-klein", "ch": 4, "nl": "klein", "en": "small", "pos": "adj", "cat": "size", "new": "2026-12-03"},
+  {"id": "h4-groot", "ch": 4, "nl": "groot", "en": "big, large", "pos": "adj", "cat": "size", "new": "2026-12-03"},
+  {"id": "h4-tof", "ch": 4, "nl": "tof", "en": "great, cool", "pos": "adj", "eForm": "toffe", "new": "2026-12-03"},
+  {"id": "h4-ver-van", "ch": 4, "nl": "ver van", "en": "far from", "pos": "prep", "attr": false, "new": "2026-12-03"}
  ]
 }

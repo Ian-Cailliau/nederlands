@@ -603,7 +603,8 @@ function checkSentence(raw,prefer){
  /* omdat sends the verb to the end of its part of the sentence; want keeps the normal order */
  W.forEach((t,k)=>{if(t.w!=='omdat'&&t.w!=='want')return;let e=k+1;while(e<W.length&&!W[e-1].comma)e++;const part=W.slice(k+1,e);if(part.length<3)return;
   const vi=part.findIndex(x=>finR(x.w).length&&!PRON[x.w]);if(vi<0)return;
-  if(t.w==='omdat'&&vi<part.length-1&&!part.slice(vi+1).some(x=>finR(x.w).length)){const ws=part.map(x=>x.w),v=ws.splice(vi,1)[0];iss('conj',`After omdat the verb goes to the end: <b>omdat ${esc([...ws,v].join(' '))}</b>`,[k+1+vi])}
+  /* a split separable stem (ruim of ruim … op) is never the verb at the end of an omdat part: there it is joined (opruim) */
+  if(t.w==='omdat'&&vi<part.length-1&&!part.slice(vi+1).some(x=>finR(x.w).some(r=>!(r.e.pre&&!x.w.startsWith(r.e.pre))))){const ws=part.map(x=>x.w),v=ws.splice(vi,1)[0];iss('conj',`After omdat the verb goes to the end: <b>omdat ${esc([...ws,v].join(' '))}</b>`,[k+1+vi])}
   if(t.w==='want'&&vi===part.length-1&&part.length>2&&PRON[part[0].w]){const ws=part.map(x=>x.w),v=ws.pop();ws.splice(1,0,v);iss('conj',`After want the normal order (subject + verb): <b>want ${esc(ws.join(' '))}</b>`,[k+part.length])}});
  W.forEach(t=>{if(PLACE_PREPS.includes(t.w))facts.preps.add(t.w)});
  /* the verb: the first finite form outside a noun phrase (a bare noun like eten counts as a verb when nothing else does) */
@@ -837,7 +838,7 @@ NOUNS.filter(e=>e.pl).forEach(e=>add('mv','mv:'+e.id,()=>({mode:'meerv',eyebrow:
 const CLOTHES=NOUNS.filter(e=>e.src.ch===1&&!['kleur','patroon','mouw'].includes(e.lw));
 const FURN=NOUNS.filter(e=>e.src.ch===5&&e.er);
 const HOUSE=NOUNS.filter(e=>e.src.ch===4&&e.pl);
-function adjQ(A){const ch=A.src.ch,pool=ch===1?CLOTHES:ch===5?FURN:HOUSE,fr=pick(['een','een','def','pl','pred']);
+function adjQ(A){const ch=A.src.ch,pool=ch===1||ch===7?CLOTHES:ch===5?FURN:HOUSE,fr=pick(['een','een','def','pl','pred']);
  const art=Math.random()<.5?'het':'de';let N=pick(pool.filter(n=>fr==='pl'?n.pl:fr==='een'?n.art===art:true))||pick(pool);if(fr==='pl'&&!N.pl)N=pick(pool.filter(n=>n.pl));
  let prompt,want,why,full;
  if(fr==='pred'){want=A.base;prompt=`${cap(N.art)} ${N.word} is ___.`;full=`${cap(N.art)} ${N.word} is ${A.base}.`;why='after is: no -e'}

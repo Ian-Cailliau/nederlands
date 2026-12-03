@@ -1,0 +1,41 @@
+{
+ "ch": 6,
+ "title": "Heb je mijn bericht al gelezen?",
+ "en": "Have you read my message yet?",
+ "sentences": [
+  {"id": "h6-s-bericht-al-gelezen", "nl": "Heb je mijn bericht al gelezen?", "en": "Have you read my message yet?", "alt": ["Heb jij mijn bericht al gelezen?"], "new": "2026-12-03"},
+  {"id": "h6-s-hoe-laat-begint-de-les", "nl": "Hoe laat begint de les?", "en": "What time does the lesson start?", "new": "2026-12-03"},
+  {"id": "h6-s-in-welk-lokaal", "nl": "In welk lokaal is de les?", "en": "Which classroom is the lesson in?", "new": "2026-12-03"},
+  {"id": "h6-s-leerkracht-een-e-mail-sturen", "nl": "Moet ik de leerkracht een e-mail sturen?", "en": "Do I have to send the teacher an e-mail?", "new": "2026-12-03"},
+  {"id": "h6-s-wat-later-zijn", "nl": "Ik zal wat later zijn, want mijn trein heeft vertraging.", "en": "I will be a bit late, because my train is delayed.", "alt": ["Ik zal wat later zijn, omdat mijn trein vertraging heeft."], "new": "2026-12-03"},
+  {"id": "h6-s-boek-vergeten-in-de-klas", "nl": "Ik heb mijn boek vergeten in de klas.", "en": "I forgot my book in the classroom.", "alt": ["Ik heb mijn boek in de klas vergeten.", "Ik ben mijn boek vergeten in de klas.", "Ik ben mijn boek in de klas vergeten."], "new": "2026-12-03"},
+  {"id": "h6-s-kan-niet-komen-omdat", "nl": "Mina kan niet komen, omdat ze ziek is.", "en": "Mina can't come because she is ill.", "alt": ["Mina kan niet komen, omdat zij ziek is.", "Mina kan niet komen, want ze is ziek.", "Mina kan niet komen, want zij is ziek."], "new": "2026-12-03"},
+  {"id": "h6-s-bericht-doorgeven", "nl": "Kan jij dit bericht doorgeven?", "en": "Can you pass on this message?", "alt": ["Kan je dit bericht doorgeven?", "Kun jij dit bericht doorgeven?", "Kun je dit bericht doorgeven?"], "new": "2026-12-03"},
+  {"id": "h6-s-afspraak-verzetten", "nl": "Kunnen we onze afspraak verzetten?", "en": "Can we move our appointment?", "alt": ["Kunnen wij onze afspraak verzetten?"], "new": "2026-12-03"},
+  {"id": "h6-s-klik-op-de-link", "nl": "Klik op de link om te betalen.", "en": "Click on the link to pay.", "new": "2026-12-03"},
+  {"id": "h6-s-bevestiging-gekregen", "nl": "Ik heb een bevestiging gekregen.", "en": "I have received a confirmation.", "new": "2026-12-03"},
+  {"id": "h6-s-contract-ondertekenen", "nl": "U moet het contract ondertekenen.", "en": "You have to sign the contract (formal).", "alt": ["Je moet het contract ondertekenen.", "Jij moet het contract ondertekenen."], "new": "2026-12-03"}
+ ],
+ "words": [
+  {"id": "h6-het-toetsenbord", "ch": 6, "nl": "het toetsenbord", "en": "keyboard", "pos": "noun", "art": "het", "word": "toetsenbord", "pl": "toetsenborden", "new": "2026-12-03"},
+  {"id": "h6-de-computer", "ch": 6, "nl": "de computer", "en": "computer", "pos": "noun", "art": "de", "word": "computer", "pl": "computers", "new": "2026-12-03"},
+  {"id": "h6-het-scherm", "ch": 6, "nl": "het scherm", "en": "screen", "pos": "noun", "art": "het", "word": "scherm", "pl": "schermen", "new": "2026-12-03"},
+  {"id": "h6-het-attest", "ch": 6, "nl": "het attest", "en": "certificate, (doctor's) note", "pos": "noun", "art": "het", "word": "attest", "pl": "attesten", "new": "2026-12-03"},
+  {"id": "h6-de-bevestiging", "ch": 6, "nl": "de bevestiging", "en": "confirmation", "pos": "noun", "art": "de", "word": "bevestiging", "pl": "bevestigingen", "new": "2026-12-03"},
+  {"id": "h6-de-bijlage", "ch": 6, "nl": "de bijlage", "en": "attachment", "pos": "noun", "art": "de", "word": "bijlage", "pl": "bijlagen", "new": "2026-12-03"},
+  {"id": "h6-de-e-mail", "ch": 6, "nl": "de e-mail", "en": "e-mail", "pos": "noun", "art": "de", "word": "e-mail", "pl": "e-mails", "new": "2026-12-03"},
+  {"id": "h6-de-handtekening", "ch": 6, "nl": "de handtekening", "en": "signature", "pos": "noun", "art": "de", "word": "handtekening", "pl": "handtekeningen", "new": "2026-12-03"},
+  {"id": "h6-de-herinnering", "ch": 6, "nl": "de herinnering", "en": "reminder", "pos": "noun", "art": "de", "word": "herinnering", "pl": "herinneringen", "new": "2026-12-03"},
+  {"id": "h6-de-link", "ch": 6, "nl": "de link", "en": "link", "pos": "noun", "art": "de", "word": "link", "pl": "links", "new": "2026-12-03"},
+  {"id": "h6-de-reservering", "ch": 6, "nl": "de reservering", "en": "reservation, booking", "pos": "noun", "art": "de", "word": "reservering", "pl": "reserveringen", "new": "2026-12-03"},
+  {"id": "h6-herinneren", "ch": 6, "nl": "herinneren", "en": "to remind", "pos": "verb", "new": "2026-12-03"},
+  {"id": "h6-wijzigen", "ch": 6, "nl": "wijzigen", "en": "to change", "pos": "verb", "new": "2026-12-03"},
+  {"id": "h6-annuleren", "ch": 6, "nl": "annuleren", "en": "to cancel", "pos": "verb", "new": "2026-12-03"},
+  {"id": "h6-bevestigen", "ch": 6, "nl": "bevestigen", "en": "to confirm", "pos": "verb", "new": "2026-12-03"},
+  {"id": "h6-ondertekenen", "ch": 6, "nl": "ondertekenen", "en": "to sign", "pos": "verb", "new": "2026-12-03"},
+  {"id": "h6-klikken", "ch": 6, "nl": "klikken", "en": "to click", "pos": "verb", "new": "2026-12-03"},
+  {"id": "h6-onthouden", "ch": 6, "nl": "onthouden", "en": "to remember", "pos": "verb", "new": "2026-12-03"},
+  {"id": "h6-begrijpen", "ch": 6, "nl": "begrijpen", "en": "to understand", "pos": "verb", "new": "2026-12-03"},
+  {"id": "h6-typen", "ch": 6, "nl": "typen", "en": "to type", "pos": "verb", "irr": ["typ", "typt", "typt", "typen", "typ"], "new": "2026-12-03"}
+ ]
+}

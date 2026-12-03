@@ -56,6 +56,12 @@
   {"id": "h5-vuil", "ch": 5, "nl": "vuil", "en": "dirty", "pos": "adj"},
   {"id": "h5-kapot", "ch": 5, "nl": "kapot", "en": "broken", "pos": "adj"},
   {"id": "h5-gescheurd", "ch": 5, "nl": "gescheurd", "en": "torn", "pos": "adj"},
-  {"id": "h5-favoriet", "ch": 5, "nl": "favoriet", "en": "favourite", "pos": "adj"}
+  {"id": "h5-favoriet", "ch": 5, "nl": "favoriet", "en": "favourite", "pos": "adj"},
+  {"id": "h5-het-eenpersoonsbed", "ch": 5, "nl": "het eenpersoonsbed", "en": "single bed", "pos": "noun", "art": "het", "word": "eenpersoonsbed", "pl": "eenpersoonsbedden", "er": ["staan"], "new": "2026-12-03"},
+  {"id": "h5-de-driezit", "ch": 5, "nl": "de driezit", "en": "three-seater sofa", "pos": "noun", "art": "de", "word": "driezit", "pl": "driezitten", "er": ["staan"], "new": "2026-12-03"},
+  {"id": "h5-staand", "ch": 5, "nl": "staand", "en": "standing", "pos": "adj", "eForm": "staande", "new": "2026-12-03"},
+  {"id": "h5-onvolledig", "ch": 5, "nl": "onvolledig", "en": "incomplete", "pos": "adj", "new": "2026-12-03"},
+  {"id": "h5-op", "ch": 5, "nl": "op", "en": "on", "pos": "prep", "new": "2026-12-03"},
+  {"id": "h5-aan", "ch": 5, "nl": "aan", "en": "on (a wall), at", "pos": "prep", "new": "2026-12-03"}
  ]
 }

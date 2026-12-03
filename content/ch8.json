@@ -1,0 +1,27 @@
+{
+ "ch": 8,
+ "title": "Wie is de kampioen?",
+ "en": "Who is the champion?",
+ "sentences": [
+  {"id": "h8-s-wie-is-de-kampioen", "nl": "Wie is de kampioen?", "en": "Who is the champion?", "new": "2026-12-03"},
+  {"id": "h8-s-grootste-cursist", "nl": "Wie is de grootste cursist?", "en": "Who is the tallest student?", "alt": ["Wie is de langste cursist?"], "new": "2026-12-03"},
+  {"id": "h8-s-snelste-man-ter-wereld", "nl": "Hij is de snelste man ter wereld.", "en": "He is the fastest man in the world.", "alt": ["Hij is de snelste man van de wereld."], "new": "2026-12-03"},
+  {"id": "h8-s-broer-ouder-dan-ik", "nl": "Mijn broer is ouder dan ik.", "en": "My brother is older than me.", "new": "2026-12-03"},
+  {"id": "h8-s-zus-even-oud-als-jij", "nl": "Mijn zus is even oud als jij.", "en": "My sister is as old as you.", "alt": ["Mijn zus is even oud als jou."], "new": "2026-12-03"},
+  {"id": "h8-s-trein-sneller-dan-fiets", "nl": "Een trein is sneller dan een fiets.", "en": "A train is faster than a bike.", "new": "2026-12-03"},
+  {"id": "h8-s-pompoen-het-zwaarst", "nl": "Deze pompoen is het zwaarst.", "en": "This pumpkin is the heaviest.", "alt": ["Deze pompoen is de zwaarste."], "new": "2026-12-03"},
+  {"id": "h8-s-eerste-prijs-gewonnen", "nl": "Zij heeft de eerste prijs gewonnen.", "en": "She won the first prize.", "alt": ["Ze heeft de eerste prijs gewonnen."], "new": "2026-12-03"},
+  {"id": "h8-s-liever-thee-dan-koffie", "nl": "Ik drink liever thee dan koffie.", "en": "I prefer tea to coffee.", "new": "2026-12-03"},
+  {"id": "h8-s-beste-restaurant", "nl": "Dat is het beste restaurant van de stad.", "en": "That is the best restaurant in town.", "alt": ["Dat is het beste restaurant in de stad."], "new": "2026-12-03"}
+ ],
+ "words": [
+  {"id": "h8-de-kampioen", "ch": 8, "nl": "de kampioen", "en": "champion", "pos": "noun", "art": "de", "word": "kampioen", "pl": "kampioenen", "new": "2026-12-03"},
+  {"id": "h8-het-record", "ch": 8, "nl": "het record", "en": "record", "pos": "noun", "art": "het", "word": "record", "pl": "records", "new": "2026-12-03"},
+  {"id": "h8-het-wereldrecord", "ch": 8, "nl": "het wereldrecord", "en": "world record", "pos": "noun", "art": "het", "word": "wereldrecord", "pl": "wereldrecords", "new": "2026-12-03"},
+  {"id": "h8-winnen", "ch": 8, "nl": "winnen", "en": "to win", "pos": "verb", "new": "2026-12-03"},
+  {"id": "h8-zwaar", "ch": 8, "nl": "zwaar", "en": "heavy", "pos": "adj", "new": "2026-12-03"},
+  {"id": "h8-diep", "ch": 8, "nl": "diep", "en": "deep", "pos": "adj", "new": "2026-12-03"},
+  {"id": "h8-snel", "ch": 8, "nl": "snel", "en": "fast", "pos": "adj", "new": "2026-12-03"},
+  {"id": "h8-jong", "ch": 8, "nl": "jong", "en": "young", "pos": "adj", "new": "2026-12-03"}
+ ]
+}
