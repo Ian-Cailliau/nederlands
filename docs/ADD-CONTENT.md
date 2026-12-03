@@ -23,6 +23,10 @@ The learner sends photos of *Zo gezegd 1.2* pages (green *Ondersteunende kennis*
 
 A new chapter (e.g. chapter 2) is a new file `content/ch2.json`: `{"ch": 2, "title": "…", "en": "…", "words": [], "sentences": [], "reading": []}`. It appears in the app as its own topic automatically.
 
+**Speaking & listening book** (*spreken en luisteren*, chapters with interviews and a *Training uitspraak*): its chapter N goes to `content/ch{10+N}.json` with `"ch": 10+N`, `"label": "SL{N}"` and ids `h{10+N}-…` (SL1 = `ch11.json`, ids `h11-…`). The writing book's H-chapters stay `ch1 … ch8`. Before adding a word, check both books: the same word is never added twice.
+
+**Videos** work as well as photos: take the sharpest still frame of each page (the green *Ondersteunende kennis* pages are the ones to read), and check the frames between two picks, because a page turned quickly can be missed.
+
 ### Word fields
 `id, ch, nl, en, pos` always. `pos` is `noun | verb | adj | adv | prep | other`.
 - **noun:** `"art": "de"|"het"`, `"word"` (without article), `"nl"` = article + word, `"pl"` (plural without de; leave out if there is none). Add `"er": ["liggen"]` (or `staan`, `hangen`) for things in a room (a rug lies, a painting hangs, a cupboard stands).

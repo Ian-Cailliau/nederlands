@@ -1,0 +1,31 @@
+{
+ "ch": 16,
+ "label": "SL6",
+ "book": "Zo gezegd 1.2 · spreken en luisteren",
+ "title": "Kan ik de afspraak verzetten?",
+ "en": "Can I move the appointment?",
+ "sentences": [
+  {"id": "h16-s-kan-ik-de-afspraak-verzetten", "nl": "Kan ik de afspraak verzetten?", "en": "Can I move the appointment?", "new": "2026-12-03"},
+  {"id": "h16-s-afspraak-bij-de-tandarts", "nl": "Ik heb op dinsdag een afspraak bij de tandarts.", "en": "I have an appointment at the dentist's on Tuesday.", "alt": ["Ik heb dinsdag een afspraak bij de tandarts."], "new": "2026-12-03"},
+  {"id": "h16-s-afspraak-in-mijn-agenda", "nl": "Ik zet de afspraak in mijn agenda.", "en": "I put the appointment in my diary.", "new": "2026-12-03"},
+  {"id": "h16-s-u-spreekt-met-lissa", "nl": "Goeiemiddag, u spreekt met Lissa.", "en": "Good afternoon, this is Lissa speaking.", "alt": ["Goedemiddag, u spreekt met Lissa."], "new": "2026-12-03"},
+  {"id": "h16-s-ik-kan-niet-komen", "nl": "We hebben volgende week een afspraak, maar ik kan niet komen.", "en": "We have an appointment next week, but I can't come.", "new": "2026-12-03"},
+  {"id": "h16-s-kan-je-op-maandag", "nl": "Kan je op maandag?", "en": "Can you make Monday?", "alt": ["Kan jij op maandag?", "Kunt u op maandag?"], "new": "2026-12-03"},
+  {"id": "h16-s-woensdag-niet-donderdag-wel", "nl": "Op woensdag kan ik niet, maar op donderdag wel.", "en": "I can't on Wednesday, but I can on Thursday.", "new": "2026-12-03"},
+  {"id": "h16-s-om-tien-uur", "nl": "Om 10.00 u. kan ik niet, maar om 14.00 u. kan ik wel.", "en": "I can't at 10, but I can at 2 pm.", "alt": ["Om tien uur kan ik niet, maar om twee uur kan ik wel."], "new": "2026-12-03"},
+  {"id": "h16-s-tot-donderdag", "nl": "Oké, tot donderdag!", "en": "OK, see you on Thursday!", "alt": ["Oké, tot donderdag."], "new": "2026-12-03"},
+  {"id": "h16-s-altijd-verwittigen", "nl": "Hij verwittigt altijd als hij niet kan komen.", "en": "He always lets us know when he can't come.", "new": "2026-12-03"},
+  {"id": "h16-s-test-inhalen", "nl": "Je kan de test volgende week inhalen.", "en": "You can make up the test next week.", "alt": ["Jij kan de test volgende week inhalen.", "Je kunt de test volgende week inhalen."], "new": "2026-12-03"},
+  {"id": "h16-s-waar-spreken-we-af", "nl": "Waar spreken we af?", "en": "Where shall we meet?", "new": "2026-12-03"}
+ ],
+ "words": [
+  {"id": "h16-de-afspraak", "ch": 16, "nl": "de afspraak", "en": "appointment", "pos": "noun", "art": "de", "word": "afspraak", "pl": "afspraken", "new": "2026-12-03"},
+  {"id": "h16-de-agenda", "ch": 16, "nl": "de agenda", "en": "diary, calendar", "pos": "noun", "art": "de", "word": "agenda", "pl": "agenda's", "new": "2026-12-03"},
+  {"id": "h16-reserveren", "ch": 16, "nl": "reserveren", "en": "to book, reserve", "pos": "verb", "new": "2026-12-03"},
+  {"id": "h16-verwittigen", "ch": 16, "nl": "verwittigen", "en": "to let know, inform", "pos": "verb", "new": "2026-12-03"},
+  {"id": "h16-verzetten", "ch": 16, "nl": "verzetten", "en": "to move (an appointment)", "pos": "verb", "new": "2026-12-03"},
+  {"id": "h16-afspreken", "ch": 16, "nl": "afspreken", "en": "to arrange, agree", "pos": "verb", "sep": "spreek … af", "new": "2026-12-03"},
+  {"id": "h16-inhalen", "ch": 16, "nl": "inhalen", "en": "to make up (a test, a lesson)", "pos": "verb", "sep": "haal … in", "new": "2026-12-03"},
+  {"id": "h16-bij", "ch": 16, "nl": "bij", "en": "at, with", "pos": "prep", "new": "2026-12-03"}
+ ]
+}

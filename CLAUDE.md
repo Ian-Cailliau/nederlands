@@ -6,6 +6,9 @@ Live at **https://ian-cailliau.github.io/nederlands/** (GitHub Pages from `main`
 - **Exam:** schriftelijk examen 1.2 on **Thursday 29 October 2026**, chapters **1, 3, 4, 5**, no perfectum. Tasks SD1 (describe 2 people), SD3 (5 rules with moet / mag / geen / niet), SD4 (e-mail about your home with Er-sentences and comparatives), SD5 (describe a room in exactly 6 sentences). The date and scope live in `content/exam.json`.
 - **When in doubt, Flemish over Netherlands Dutch** (de gsm, de zetel, het toestel, Proficiat, Allez). Screens use Dutch labels; explanations are in English.
 
+## Two books
+*Zo gezegd 1.2* has two books: **schrijven & lezen** (writing and reading: chapters H1–H8, files `ch1.json … ch8.json`) and **spreken & luisteren** (speaking and listening: its own chapters 1–7, shown in the app as **SL1–SL7**, stored as `ch11.json … ch17.json` with `"ch": 11…17`, `"label": "SL1"…`). Chapter numbers overlap between the books, so tell them apart by the title on the blue opener page. A word already in either book is not added again.
+
 ## When photos of book pages arrive
 Follow **`docs/ADD-CONTENT.md`** step by step. Content is plain JSON in `content/`; adding words, sentences, rules, reading texts or exam changes never needs code. If something would need code (a new kind of exercise), say so and ask before building it.
 

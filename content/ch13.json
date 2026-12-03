@@ -1,0 +1,34 @@
+{
+ "ch": 13,
+ "label": "SL3",
+ "book": "Zo gezegd 1.2 · spreken en luisteren",
+ "title": "Hebt u een maat groter?",
+ "en": "Do you have a size bigger?",
+ "sentences": [
+  {"id": "h13-s-maat-groter", "nl": "Hebt u een maat groter?", "en": "Do you have a size bigger?", "alt": ["Heeft u een maat groter?"], "new": "2026-12-03"},
+  {"id": "h13-s-maat-kleiner", "nl": "Hebt u een maat kleiner?", "en": "Do you have a size smaller?", "alt": ["Heeft u een maat kleiner?"], "new": "2026-12-03"},
+  {"id": "h13-s-rok-in-maat-44", "nl": "Ik zoek een rok in maat 44.", "en": "I'm looking for a skirt in size 44.", "new": "2026-12-03"},
+  {"id": "h13-s-waar-is-de-paskamer", "nl": "Waar is de paskamer?", "en": "Where is the fitting room?", "new": "2026-12-03"},
+  {"id": "h13-s-mag-ik-dit-passen", "nl": "Mag ik dit passen?", "en": "May I try this on?", "new": "2026-12-03"},
+  {"id": "h13-s-jas-is-te-lang", "nl": "Ik heb een probleem. De jas is te lang.", "en": "I have a problem. The coat is too long.", "new": "2026-12-03"},
+  {"id": "h13-s-mouwen-te-kort", "nl": "De mouwen zijn te kort.", "en": "The sleeves are too short.", "new": "2026-12-03"},
+  {"id": "h13-s-kan-ik-ze-ruilen", "nl": "De broek is te klein. Kan ik ze ruilen?", "en": "The trousers are too small. Can I exchange them?", "alt": ["De broek is te klein. Kan ik hem ruilen?"], "new": "2026-12-03"},
+  {"id": "h13-s-geld-terugkrijgen", "nl": "Kan ik mijn geld terugkrijgen?", "en": "Can I get my money back?", "new": "2026-12-03"},
+  {"id": "h13-s-deze-jas-is-prima", "nl": "Deze jas is prima.", "en": "This coat is fine.", "new": "2026-12-03"},
+  {"id": "h13-s-oude-kleren-tweedehandswinkel", "nl": "Ik breng oude kleren naar een tweedehandswinkel.", "en": "I take old clothes to a second-hand shop.", "new": "2026-12-03"}
+ ],
+ "words": [
+  {"id": "h13-de-regenjas", "ch": 13, "nl": "de regenjas", "en": "raincoat", "pos": "noun", "art": "de", "word": "regenjas", "pl": "regenjassen", "new": "2026-12-03"},
+  {"id": "h13-de-klerenwinkel", "ch": 13, "nl": "de klerenwinkel", "en": "clothes shop", "pos": "noun", "art": "de", "word": "klerenwinkel", "pl": "klerenwinkels", "new": "2026-12-03"},
+  {"id": "h13-de-tweedehandswinkel", "ch": 13, "nl": "de tweedehandswinkel", "en": "second-hand shop", "pos": "noun", "art": "de", "word": "tweedehandswinkel", "pl": "tweedehandswinkels", "new": "2026-12-03"},
+  {"id": "h13-de-paskamer", "ch": 13, "nl": "de paskamer", "en": "fitting room", "pos": "noun", "art": "de", "word": "paskamer", "pl": "paskamers", "new": "2026-12-03"},
+  {"id": "h13-de-maat", "ch": 13, "nl": "de maat", "en": "size", "pos": "noun", "art": "de", "word": "maat", "pl": "maten", "new": "2026-12-03"},
+  {"id": "h13-het-probleem", "ch": 13, "nl": "het probleem", "en": "problem", "pos": "noun", "art": "het", "word": "probleem", "pl": "problemen", "new": "2026-12-03"},
+  {"id": "h13-passen", "ch": 13, "nl": "passen", "en": "to try on, to fit", "pos": "verb", "new": "2026-12-03"},
+  {"id": "h13-ruilen", "ch": 13, "nl": "ruilen", "en": "to exchange", "pos": "verb", "new": "2026-12-03"},
+  {"id": "h13-terugbrengen", "ch": 13, "nl": "terugbrengen", "en": "to bring back", "pos": "verb", "sep": "breng … terug", "new": "2026-12-03"},
+  {"id": "h13-terugsturen", "ch": 13, "nl": "terugsturen", "en": "to send back", "pos": "verb", "sep": "stuur … terug", "new": "2026-12-03"},
+  {"id": "h13-prima", "ch": 13, "nl": "prima", "en": "fine, excellent", "pos": "adj", "noE": true, "new": "2026-12-03"},
+  {"id": "h13-perfect", "ch": 13, "nl": "perfect", "en": "perfect", "pos": "adj", "new": "2026-12-03"}
+ ]
+}

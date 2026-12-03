@@ -521,7 +521,8 @@ const VOW=new Set('aeiouy'),SOUND=new Set(['sz','zs','fv','vf','dt','td']);
 function nearest(w,prefer){w=lo(w);if(w.length<3)return null;const lim=w.length<=5?1:2;
  const pick=keys=>{let best=null;for(const k of keys){if(Math.abs(k.length-w.length)>lim)continue;if(k[0]!==w[0]&&!(k[1]===w[1]&&k[0]===w[1]))continue;const E=editOps(w,k),d=E.dist;if(d>lim)continue;
    const cons=E.ops.filter(o=>o[0]==='~'&&!VOW.has(strip(o[1]))&&!VOW.has(strip(o[2]))&&!SOUND.has(o[1]+o[2])).length;
-   const sc=d*10+(k.slice(-1)===w.slice(-1)?0:3)+(FORMS.has(k)?0:1)+Math.abs(k.length-w.length)*0.5+cons*1.5;if(!best||sc<best.sc)best={d,k,sc}}return best};
+   const late=FORMS.has(k)&&FORMS.get(k).every(r=>r.e&&r.e.src&&r.e.src.ch&&!EXAM.scope.includes(r.e.src.ch));/* a tie goes to the exam chapters' words (groete → grote, not groente) */
+   const sc=d*10+(k.slice(-1)===w.slice(-1)?0:3)+(FORMS.has(k)?0:1)+Math.abs(k.length-w.length)*0.5+cons*1.5+(late?0.2:0);if(!best||sc<best.sc)best={d,k,sc}}return best};
  const lex=pick(ALLKEYS()),pre=prefer&&prefer.length?pick(prefer):null;
  if(pre&&(!lex||pre.d<=lex.d))return pre.k;
  return lex&&lex.k}
@@ -838,7 +839,9 @@ NOUNS.filter(e=>e.pl).forEach(e=>add('mv','mv:'+e.id,()=>({mode:'meerv',eyebrow:
 const CLOTHES=NOUNS.filter(e=>e.src.ch===1&&!['kleur','patroon','mouw'].includes(e.lw));
 const FURN=NOUNS.filter(e=>e.src.ch===5&&e.er);
 const HOUSE=NOUNS.filter(e=>e.src.ch===4&&e.pl);
-function adjQ(A){const ch=A.src.ch,pool=ch===1||ch===7?CLOTHES:ch===5?FURN:HOUSE,fr=pick(['een','een','def','pl','pred']);
+/* nouns to practise an adjective with: clothes (H1, H7, SL3), furniture (H5, SL5), the house (H4); other chapters use their own nouns */
+const OWN_NOUNS=ch=>{const own=NOUNS.filter(e=>e.src.ch===ch&&e.pl);return own.length>=4?own:HOUSE};
+function adjQ(A){const ch=A.src.ch,pool=[1,7,13].includes(ch)?CLOTHES:[5,15].includes(ch)?FURN:ch===4?HOUSE:OWN_NOUNS(ch),fr=pick(['een','een','def','pl','pred']);
  const art=Math.random()<.5?'het':'de';let N=pick(pool.filter(n=>fr==='pl'?n.pl:fr==='een'?n.art===art:true))||pick(pool);if(fr==='pl'&&!N.pl)N=pick(pool.filter(n=>n.pl));
  let prompt,want,why,full;
  if(fr==='pred'){want=A.base;prompt=`${cap(N.art)} ${N.word} is ___.`;full=`${cap(N.art)} ${N.word} is ${A.base}.`;why='after is: no -e'}
@@ -877,7 +880,7 @@ EXAM.places.forEach(P=>P.rules.forEach(r=>add('rg','rg:'+r.id,st=>ruleQ(r,P,st),
 
 const DECK_TXT={h1:{pl:'H1 · Wie is wie?',en:'clothes, colours and patterns'},h5:{pl:'H5 · Mijn favoriete kamer',en:'furniture, materials, where things are'},
  h3:{pl:'H3 · Wat moet ik doen?',en:'rules, post, cards, rubbish'},h4:{pl:'H4 · Het appartement',en:'rooms, renting, describing a flat'}};
-const DECKS={};[1,5,3,4,...CH.map(c=>c.ch).sort((a,b)=>a-b)].forEach(n=>{const c=CH.find(x=>x.ch===n);if(c&&!DECKS['h'+n])DECKS['h'+n]=DECK_TXT['h'+n]||{pl:`H${n} · ${c.title}`,en:c.en||''}});
+const DECKS={};[1,5,3,4,...CH.map(c=>c.ch).sort((a,b)=>a-b)].forEach(n=>{const c=CH.find(x=>x.ch===n);if(c&&!DECKS['h'+n])DECKS['h'+n]=DECK_TXT['h'+n]||{pl:`${c.label||'H'+n} · ${c.title}`,en:c.en||''}});
 Object.assign(DECKS,{lw:{pl:'De of het?',en:'the article of every noun'},mv:{pl:'Meervoud',en:'plurals'},aj:{pl:'Adjectief + e',en:'een groen hemd · het groene hemd'},
  ez:{pl:'Er staat · ligt · hangt',en:'Er-sentences about a room'},rg:{pl:'Regels',en:'Je moet · Je mag · geen · niet'}});
 
@@ -1438,7 +1441,7 @@ function sheet(){
  <details><summary>Regels · moet · mag · geen · niet</summary>
   ${t(['sentence','meaning'],EXAM.places.flatMap(p=>p.rules.slice(0,3)).map(r=>[r.nl,r.en]),[0])}
  </details>
- ${CH.map(c=>`<details><summary>H${c.ch} · ${esc(c.title)}</summary>${t(['Nederlands','plural','English'],c.words.map(w=>[w.nl,w.pl?'de '+w.pl:w.sep?'ik '+w.sep:'',w.en]),[0,1])}${(c.sentences||[]).length?`<p class="tip"><b>Dit kan ik!</b></p><div class="zin">${t(['zin','English'],c.sentences.map(x=>[x.nl,x.en]),[0])}</div>`:''}</details>`).join('')}
+ ${CH.map(c=>`<details><summary>${c.label||'H'+c.ch} · ${esc(c.title)}</summary>${t(['Nederlands','plural','English'],c.words.map(w=>[w.nl,w.pl?'de '+w.pl:w.sep?'ik '+w.sep:'',w.en]),[0,1])}${(c.sentences||[]).length?`<p class="tip"><b>Dit kan ik!</b></p><div class="zin">${t(['zin','English'],c.sentences.map(x=>[x.nl,x.en]),[0])}</div>`:''}</details>`).join('')}
  ${READ.length?`<details><summary>Leesteksten · reading</summary>${READ.map(r=>`<div class="rule"><b>${esc(r.nl)}</b>${r.en?` <span class="muted">· ${esc(r.en)}</span>`:''}<p class="say" style="white-space:pre-line">${gl(r.text)}</p>
    ${(r.questions||[]).map((q,k)=>`<details class="rq"><summary>${k+1}. ${gl(q.q)}</summary><p>${gl(q.a)}${q.en?` <span class="muted">· ${esc(q.en)}</span>`:''}</p></details>`).join('')}</div>`).join('')}</details>`:''}
  <details id="rules"><summary>Grammatica · alle regels</summary>

@@ -1,0 +1,29 @@
+{
+ "ch": 15,
+ "label": "SL5",
+ "book": "Zo gezegd 1.2 · spreken en luisteren",
+ "title": "Waar moet ik de lamp zetten?",
+ "en": "Where should I put the lamp?",
+ "sentences": [
+  {"id": "h15-s-waar-moet-ik-de-lamp-zetten", "nl": "Waar moet ik de lamp zetten?", "en": "Where should I put the lamp?", "new": "2026-12-03"},
+  {"id": "h15-s-zet-de-lamp-in-de-woonkamer", "nl": "Zet de lamp in de woonkamer!", "en": "Put the lamp in the living room!", "new": "2026-12-03"},
+  {"id": "h15-s-leg-het-tapijt", "nl": "Leg het tapijt in de slaapkamer!", "en": "Put the rug in the bedroom!", "new": "2026-12-03"},
+  {"id": "h15-s-hang-het-gordijn", "nl": "Hang het gordijn in de badkamer!", "en": "Hang the curtain in the bathroom!", "new": "2026-12-03"},
+  {"id": "h15-s-zet-de-plant-naast-de-zetel", "nl": "Zet de plant naast de zetel!", "en": "Put the plant next to the sofa!", "new": "2026-12-03"},
+  {"id": "h15-s-leg-de-handdoeken-in-de-kast", "nl": "Ik leg de handdoeken in de kast.", "en": "I put the towels in the cupboard.", "new": "2026-12-03"},
+  {"id": "h15-s-afspraak-ophaling-grofvuil", "nl": "Ik wil graag een afspraak maken voor de ophaling van grofvuil.", "en": "I'd like to make an appointment for the bulky waste collection.", "new": "2026-12-03"},
+  {"id": "h15-s-wat-wilt-u-laten-ophalen", "nl": "Wat wilt u laten ophalen?", "en": "What would you like to have collected?", "new": "2026-12-03"},
+  {"id": "h15-s-kapotte-zetel-en-oude-matras", "nl": "Een kapotte zetel en een oude matras.", "en": "A broken sofa and an old mattress.", "new": "2026-12-03"},
+  {"id": "h15-s-wat-is-uw-postcode", "nl": "Wat is uw postcode?", "en": "What is your postcode?", "new": "2026-12-03"}
+ ],
+ "words": [
+  {"id": "h15-de-hal", "ch": 15, "nl": "de hal", "en": "hall", "pos": "noun", "art": "de", "word": "hal", "pl": "hallen", "new": "2026-12-03"},
+  {"id": "h15-de-bank", "ch": 15, "nl": "de bank", "en": "bench", "pos": "noun", "art": "de", "word": "bank", "pl": "banken", "new": "2026-12-03"},
+  {"id": "h15-de-boekenkast", "ch": 15, "nl": "de boekenkast", "en": "bookcase", "pos": "noun", "art": "de", "word": "boekenkast", "pl": "boekenkasten", "er": ["staan"], "new": "2026-12-03"},
+  {"id": "h15-de-lavabo", "ch": 15, "nl": "de lavabo", "en": "washbasin", "pos": "noun", "art": "de", "word": "lavabo", "pl": "lavabo's", "new": "2026-12-03"},
+  {"id": "h15-het-grofvuil", "ch": 15, "nl": "het grofvuil", "en": "bulky waste", "pos": "noun", "art": "het", "word": "grofvuil", "new": "2026-12-03"},
+  {"id": "h15-de-ophaling", "ch": 15, "nl": "de ophaling", "en": "collection (of rubbish)", "pos": "noun", "art": "de", "word": "ophaling", "pl": "ophalingen", "new": "2026-12-03"},
+  {"id": "h15-leggen", "ch": 15, "nl": "leggen", "en": "to lay, put (flat)", "pos": "verb", "new": "2026-12-03"},
+  {"id": "h15-zetten", "ch": 15, "nl": "zetten", "en": "to put (upright)", "pos": "verb", "new": "2026-12-03"}
+ ]
+}
